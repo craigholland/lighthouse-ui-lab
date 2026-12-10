@@ -1,0 +1,91 @@
+/* Zoom presentation uses higher specificity than the base card styles. */
+.org-card.compact-leadership {
+  padding: 22px 30px;
+}
+.org-card.compact-leadership .org-kicker {
+  font-size: 0.55em;
+  letter-spacing: 0.08em;
+}
+.org-card.compact-leadership .org-kicker svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+.org-card.compact-leadership h3 {
+  font-size: 1.15em;
+  margin: 0.16em 0 0.15em;
+  line-height: 1.15;
+}
+.org-card.compact-leadership p {
+  display: none;
+}
+.org-card.compact-leadership .leadership-occupant {
+  font-size: 0.72em;
+  margin-top: 0.3em;
+  line-height: 1.35;
+}
+.org-card.org-summary .org-card-header {
+  display: block;
+  padding: 24px 30px;
+}
+.org-card.org-summary .org-health {
+  display: none;
+}
+.org-card.org-summary .org-card-header h3 {
+  max-width: none;
+  white-space: normal;
+  line-height: 1.2;
+  font-size: 1.25em;
+}
+.org-card.org-summary .org-card-header p {
+  max-width: none;
+  font-size: 0.72em;
+}
+.org-card.org-summary .summary-facts {
+  flex-wrap: wrap;
+  gap: 0.6em;
+  font-size: 0.65em;
+}
+.org-card.org-summary .summary-attention {
+  font-size: 0.7em;
+}
+.pool-status-summary {
+  font-size: 9px;
+  color: #a8c7d0;
+  line-height: 1.4;
+}
+.recent-messages {
+  border-bottom: 1px solid #354653;
+  padding: 14px 0;
+  font-size: 11px;
+  color: #9cd5c9;
+}
+.recent-messages summary {
+  cursor: pointer;
+}
+.recent-messages button {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  white-space: normal;
+  text-align: left;
+}
+.replace-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+.runtime-provider {
+  touch-action: none;
+}
+.runtime-drag-preview {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  padding: 10px 14px;
+  border: 1px solid #5acfc0;
+  border-radius: 6px;
+  background: #204440;
+  color: #c7eee6;
+  font-size: 12px;
+}

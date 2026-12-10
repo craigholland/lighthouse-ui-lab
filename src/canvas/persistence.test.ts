@@ -67,7 +67,7 @@ test("rejects malformed JSON, unsupported formats and future versions", () => {
     "{",
     "null",
     "{}",
-    JSON.stringify({ ...fixture(), version: 2 }),
+    JSON.stringify({ ...fixture(), version: 99 }),
   ])
     assert.throws(() => readFile(text));
 });

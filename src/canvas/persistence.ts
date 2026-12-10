@@ -1,11 +1,12 @@
 import { DiagramSerializer } from "@grafloria/engine";
 import type { DiagramModel, SerializedDiagramData } from "@grafloria/engine";
 import { kinds, type Routing } from "../data/design.ts";
+import { validateOrganizationData } from "../data/organization.ts";
 
 export const storageKey = "lighthouse-ui-lab:canvas-001";
 export interface DesignFile {
   format: "lighthouse-ui-lab";
-  version: 1;
+  version: 1 | 2;
   name: string;
   routing: Routing;
   camera: { x: number; y: number; zoom: number };
@@ -17,10 +18,11 @@ export function makeFile(
   name: string,
   routing: Routing,
   camera: DesignFile["camera"],
+  version: 1 | 2 = 1,
 ): DesignFile {
   return {
     format: "lighthouse-ui-lab",
-    version: 1,
+    version,
     name,
     routing,
     camera,
@@ -36,7 +38,11 @@ export function readFile(text: string): {
   if (text.length > 2_000_000)
     throw new Error("Design files must be smaller than 2 MB.");
   const file = JSON.parse(text) as DesignFile;
-  if (!file || file.format !== "lighthouse-ui-lab" || file.version !== 1)
+  if (
+    !file ||
+    file.format !== "lighthouse-ui-lab" ||
+    ![1, 2].includes(file.version)
+  )
     throw new Error("Unsupported design format or version.");
   if (
     typeof file.name !== "string" ||
@@ -65,6 +71,19 @@ export function readFile(text: string): {
     throw new Error("Invalid or oversized canvas document.");
   for (const node of doc.nodes) {
     const data = node.data;
+    if (file.version === 2 && node.type === "org-card") {
+      validateOrganizationData(data);
+      if (
+        !node.position ||
+        ![node.position.x, node.position.y].every(Number.isFinite) ||
+        !node.size ||
+        ![node.size.width, node.size.height].every(
+          (n) => Number.isFinite(n) && n > 0,
+        )
+      )
+        throw new Error("Invalid organization card geometry.");
+      continue;
+    }
     if (
       node.type !== "lab-card" ||
       !data ||

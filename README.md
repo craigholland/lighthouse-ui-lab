@@ -1,25 +1,27 @@
 # Lighthouse UI Lab
 
-A small, independent UI/UX laboratory for Lighthouse. **Canvas Experiment 001** is
-a dark slate and teal design workspace you can actually manipulate. Its objects
-are visual sketches of organizations and processes, with no operational meaning.
-It neither requires nor modifies production Lighthouse.
+An independent, browser-only UI laboratory. **Experiment 002** explores the
+organization of a fictional meal-kit business, with five samples from **2 to 100
+simulated Runtimes**. Nothing executes work or sends messages. Production
+Lighthouse is separate.
+
+![100-Runtime organization](docs/screenshots/experiment-002/sample-5-overview.jpg)
 
 ## Run on Windows
 
-Install **Node.js 24.13 or newer** with npm. From this repository in PowerShell:
+Install **Node.js 24.13 or newer** with npm. In your checkout of
+`codex/canvas-experiment-002`:
 
 ```powershell
-cd K:\keven\codex_repo\lighthouse-ui-lab
-npm install
+npm ci
 npm run dev
 ```
 
-Open the loopback address printed by Vite, normally **http://127.0.0.1:5173**.
-Use the same browser and address to restore locally saved work. For an exact
-lockfile installation, use `npm ci` in place of `npm install`.
-Stop the development server with Ctrl+C before reinstalling dependencies on
-Windows; loaded native npm modules can otherwise be locked by the running server.
+Open the loopback address Vite prints, normally **http://127.0.0.1:5173**.
+The current evaluation server uses **http://127.0.0.1:5175**, launched with
+`npm run dev -- --port 5175 --strictPort`. No backend, Python, database, Docker,
+Tauri, paid dependency or account is needed. Stop Vite before reinstalling npm
+dependencies on Windows; loaded native modules can otherwise be locked.
 
 ```powershell
 npm test
@@ -27,69 +29,72 @@ npm run build
 npm run preview
 ```
 
-No Python, containers, database, paid account, or hosted service is needed.
-The development server binds to loopback. The verified evaluation server used
-`npm run dev -- --port 5174 --strictPort` at **http://127.0.0.1:5174**.
+## Try the organization canvas
 
-## Play with it
+1. Load Pair (2), Squad (3), Two Squads (7), Smallest Enterprise (9), or Meal-kit
+   company (100) with the sample picker. **Fit organization** shows the overview;
+   **Explore group** or a name in the left outline opens detail. Drag background
+   to pan; Ctrl+scroll or +/− zooms. Both panels can collapse.
+2. Click a seat to open **Properties**. Change its Role, Runtime name, Agent,
+   status or specialization. Generalists cover remaining scope. Empty functions
+   show Lead fallback and peer checking; only one-Runtime Squads show self-check.
+3. Drag a provider tile onto a detailed function lane, or select a group and
+   click a tile using **Click-to-add function**. Create/name a Squad or shared
+   group with the library and Properties. **New empty organization** keeps the
+   Owner and vacant leadership, with no Squads or Runtimes.
+4. Properties can combine selected seats into a Pool, add/remove members, edit
+   queue counts and move specialists/Pools to shared groups. Clear the current
+   Lead designation before marking another individual seat. Select a leadership
+   card to fill or vacate it.
+5. In sample 4 or 5, click **Lead offline**. Delivery's contracts, new breakdowns
+   and acceptance wait while other work continues. Choose an **Acting Lead** in
+   Properties. **Reconnect Lead** preserves it; **End acting promotion** ends it.
+6. **Live** shows simulated statuses, recent message lines and **Needs you**.
+   **Next snapshot** advances the simulation manually.
+7. **Save locally** restores the organization and viewport on reload in the same
+   browser/address. **Export / Import** round trip version 2 JSON, including
+   identities, Pools and acting assignments. Version 1 files also load. Invalid
+   imports preserve visible work. Replacing unsaved work opens a visible dialog
+   with Keep editing, Discard and continue, or Save and continue.
 
-- Drag Role, Group, Activity, Decision, Approval, Start, or End from the Object
-  Library; clicking an entry adds it near the center. Search filters the library.
-- Drag cards freely. Click **OUT**, then **IN** to connect, or drag between ports.
-  **Escape** or clicking outside the canvas cancels a pending click connection.
-  Self-connections, duplicates, and input-to-input links are rejected by the engine.
-- Select a card to open Properties. Change its name, description, or accent color.
-  Select a line to remove it individually. **Delete** on the canvas removes selection.
-- **Shift-click** selects several cards. Use toolbar copy/paste or the Properties
-  duplicate button. **Ctrl+Z / Ctrl+Shift+Z** undo/redo; Ctrl+C/V work on the canvas.
-- Add an empty Group or group selected cards. Drag the group frame to move members.
-  Drag cards into/out of frames or use the Visual group field. Select a group in
-  Properties' group list to rename, describe, resize by dimensions, or **Ungroup**.
-- Drag empty background or scroll to pan; **Ctrl+scroll** zooms. Use the zoom
-  buttons, percentage reset, Fit, and minimap. Both side panels collapse.
-- Switch between curved and orthogonal connection routing. This visual preference
-  is outside undo history and applies to new connections too.
-- **Save locally** keeps one design in this browser's LocalStorage. Reload restores
-  it. **Export / Import** round trip JSON, including ports, groups, and camera.
-  Invalid/unsupported imports leave the displayed design untouched. New, Demo,
-  and successful Import replace the canvas and reset its edit history.
-- **Demo** restores the example. **New** starts empty. Both ask before replacing
-  unsaved work. Save is explicit; closing without saving discards subsequent edits.
+Only three organizational edits are refused: a second Squad Lead, a Pool as Lead,
+and removing the last Implementation seat. Other departures show notices.
+Undo/redo uses Grafloria's native history.
 
-## Stack and boundaries
+## Original canvas and implementation
 
-React 19.3.1, TypeScript 7.0.2, Vite 8.4.2, Tailwind CSS 4.3.5, Lucide React 1.89.0;
+**Freeform lab** retains Experiment 001's Role, Group, Activity, Decision,
+Approval, Start and End objects, separate local save and version 1 exports.
+Return with **Organization canvas**. Use freeform mode to edit legacy workflows;
+loading a v1 file in organization mode preserves its graph without converting it
+into Squads.
+
+React 19.3.1, TypeScript 7.0.2, Vite 8.4.2, Tailwind 4.3.5, Lucide 1.89.0;
 Grafloria React **0.14.0**, engine **0.6.4**, renderer **0.7.5**, element **0.8.2**.
-All direct versions and the full npm dependency graph are locked.
+No dependencies were added or upgraded for Experiment 002.
 
-`src/App.tsx` owns the shell; `src/data/` owns experimental vocabulary and example
-content; `src/components/` owns shared icon presentation. `src/canvas/` contains
-Grafloria integration, cards, persistence validation, and focused tests. The live
-Grafloria model is the only graph authority. We use its native history/commands;
-the panel is a view of the live model, not a second graph store.
+`src/data/organization.ts` holds vocabulary, samples and derived rules.
+`src/components/` holds the inspector and Runtime palette. `src/canvas/` contains
+all Grafloria integration, cards, persistence and tests. The live native model
+owns organization data and graph geometry; React reads projections.
 
-## Findings and limits
+## Evidence and limits
 
-The required primary interactions were exercised in the browser. See the
-[evidence and native/custom capability matrix](docs/experiment-001.md) for exact
-checks and limits. Craig's hands-on design acceptance remains open.
+See the [Experiment 002 report and screenshots](docs/experiment-002.md) for exact
+checks, findings and open design questions, and [Experiment 001](docs/experiment-001.md)
+for the original canvas evidence. **14 tests and the production build pass**.
+Required organization interactions were exercised in the in-app browser, with
+1600×1000 and 1280×800 desktop layouts inspected. Craig's hands-on acceptance
+remains open.
 
-Nested/collapsed groups, drag-handle group resizing, node snap-to-grid, marquee
-selection, auto layout, and YAML are deferred. Alignment guide configuration is
-enabled but guide appearance was not independently demonstrated. Touch/mobile,
-100-Runtime capacity, production readiness, and cross-browser compatibility are
-not established. This is a desktop workstation prototype.
+The 100-Runtime sample uses **12 native graph nodes** with internal seat/Pool
+data. This is not a 100-node rendering benchmark. Request tracing, observed
+boundary suggestions, queue scheduling, mobile/cross-browser coverage and
+production readiness remain deferred. Native nested/collapsed groups were
+probed headlessly; the UI uses semantic zoom and still rejects collapsed native
+group imports.
 
-Grafloria's packages declare MIT; its bundled ELK dependency is EPL-2.0. Full
-[third-party notices](public/THIRD_PARTY_NOTICES.txt) include the unmodified ELK
-source link and licenses. Nothing requires payment or a subscription.
-
-`npm audit` reports **five moderate findings**, all from the engine's transitive
-`uuid@9.0.1` advisory and its propagation through the four Grafloria packages.
-No upstream fix is offered for this dependency graph. The advisory concerns
-UUID v3/v5/v6 buffer handling; inspected Grafloria code imports UUID v4.
-No forced dependency override was applied. The production build also warns about
-a large main bundle (~444 KB gzip); unused ELK is a separate lazy chunk (~448 KB).
-
-No real Project Roles, Runtime assignments, permission enforcement, messaging,
-monitoring, workflow execution, or production blueprint schemas are implemented.
+Grafloria declares MIT and vendors EPL-2.0 ELK; [notices](public/THIRD_PARTY_NOTICES.txt)
+are retained. `npm audit` still reports **five moderate entries** from one
+underlying transitive uuid advisory. Vite retains its large-chunk warning
+(main ~458 KB gzip; separate ELK ~448 KB). Details are in the report.
