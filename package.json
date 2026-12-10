@@ -1,0 +1,34 @@
+{
+  "name": "lighthouse-ui-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test src/canvas/*.test.ts"
+  },
+  "dependencies": {
+    "@grafloria/react": "0.14.0",
+    "@grafloria/engine": "0.6.4",
+    "@grafloria/renderer": "0.7.5",
+    "@grafloria/element": "0.8.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.89.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.2",
+    "typescript": "7.0.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "26.6.11"
+  }
+}
