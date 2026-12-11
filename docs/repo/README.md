@@ -6,6 +6,10 @@ point for ongoing architecture discussions in this UI Lab. It does not claim
 that the described storage, access or provider capabilities are implemented.
 The [UI Lab README](../../README.md) describes the current development baseline.
 
+## Documents
+
+- [Lighthouse Documentation Management Strategy](documentation-management-strategy.md)
+
 ## Purpose
 
 The Documentation Repository is a foundational information source for Lighthouse.
