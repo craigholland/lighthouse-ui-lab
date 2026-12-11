@@ -39,5 +39,8 @@ credentials, or governance machinery. Read [README.md](README.md) and the checke
   Run `node tools/write-notices.mjs` when runtime dependency versions change.
 - Run `npm test`, `npm run build`, and `git diff --check`. Exercise changed graphical
   interactions in a browser and state exactly what was verified or deferred.
-- Keep work on a `codex/` feature branch. Craig retains acceptance and merge authority.
+- Start `codex/` feature branches from `development` and target Pull Requests to
+  `development`, the permanent Experiment 002 baseline, unless Craig directs
+  otherwise. Keep `codex/canvas-experiment-001` as an unchanged historical branch.
+  Craig retains acceptance and merge authority.
   Do not change or create PRs in production Lighthouse for this experiment.

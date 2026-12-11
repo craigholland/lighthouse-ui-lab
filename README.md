@@ -5,12 +5,17 @@ organization of a fictional meal-kit business, with five samples from **2 to 100
 simulated Runtimes**. Nothing executes work or sends messages. Production
 Lighthouse is separate.
 
+`development` is the permanent working baseline, established from Experiment 002.
+Start future feature branches from it and target Pull Requests to it, unless
+Craig directs otherwise. `codex/canvas-experiment-001` is retained as a historical
+comparison and recovery branch, not an active development branch.
+
 ![100-Runtime organization](docs/screenshots/experiment-002/sample-5-overview.jpg)
 
 ## Run on Windows
 
 Install **Node.js 24.13 or newer** with npm. In your checkout of
-`codex/canvas-experiment-002`:
+`development`:
 
 ```powershell
 npm ci
