@@ -4,6 +4,9 @@ This document records the established architectural model for Lighthouse's
 Documentation Repository and the questions that remain open. It is the entry
 point for ongoing architecture discussions in this UI Lab. It does not claim
 that the described storage, access or provider capabilities are implemented.
+
+[Organization workspace and Product documentation templates](organization-workspace-template.md)
+
 The [UI Lab README](../../README.md) describes the current development baseline.
 
 ## Purpose
