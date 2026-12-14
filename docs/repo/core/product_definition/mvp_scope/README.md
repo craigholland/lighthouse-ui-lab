@@ -1,5 +1,7 @@
 # MVP Scope & Non-Goals
 
+**Governing question:** What are we building first, why is it coherent, and what constitutes delivery?
+
 CPO-03 establishes the Owner-approved subset of foundational features from CPO-02, the authoritative Product Vision, that constitutes the initial Minimum Viable Product (MVP). The aim is the minimum coherent representation of the Product's identity, intended value and experience. It does not catalog every Product feature or create another Product specification.
 
 ## Six Sections
@@ -60,4 +62,14 @@ Flag an included feature if CPO-02 has an Owner-confirmed Discovery Coverage dis
 
 If an included feature's capability has a recorded `depends_on` relationship and no feature from the target capability is included, raise a CPO review warning. This is not an automatic schema rejection: investigate whether that dependency is necessary for this MVP. Do not invent dependencies or assume every capability needs MVP representation.
 
-Use the [JSON Schema](schema.json), [Runtime guide](guide.md) and [Markdown template](template.md) with the shared [Product Definition guide](../guide.md). The schema version is **0.2.0**, with common schema **1.1.0**. The Owner retains final review and acceptance authority over the MVP scope.
+## Three Representations and Reading Route
+
+The CPO Runtime produces `mvp_scope.json`, `mvp_scope.md` and `mvp_scope.publication.md` in the designated output workspace:
+
+- **Canonical JSON:** Authoritative Product information, evidence, decisions and references under the existing schema and semantic rules.
+- **Operational Markdown:** Faithfully rendered from JSON using [template.md](template.md), preserving structure, IDs, Source, Status and uncertainty; never independently maintained.
+- **Human-facing Markdown:** Professionally authored from canonical information using [publication_template.md](publication_template.md). Explain the proposed or approved initial experience, whole-feature boundaries, selection rationale, tradeoffs and what constitutes delivery; keep delivery separate from value validation. It does not establish new Product facts or decisions.
+
+Start with the [local Runtime guide](guide.md), [schema](schema.json) and both templates, following the [shared operating procedure](../guide.md#11-operating-procedure), [representation contract](../guide.md#124-canonical-json-and-markdown-rendering) and [production review](../guide.md#126-production-quality-and-reconciliation). Readers of a publication need not be Product Users or beneficiaries. Identify material canonical sources and their available revisions, and keep the three representations synchronized after changes. Optional exports do not replace the Markdown companion.
+
+The schema version is **0.2.0**, with common schema **1.1.0**. The Owner retains final review and acceptance authority over the MVP scope.

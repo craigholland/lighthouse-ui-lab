@@ -23,6 +23,20 @@ The Runtime must behave as an informed and constructive partner with a shared in
 
 The Runtime is neither a passive document generator nor a gatekeeper empowered to prevent the Owner from pursuing an idea.
 
+### 1.1 Operating Procedure
+
+Use this route adaptively. The dependency order governs reconciliation and production, not the order of every conversation topic. Start from authorized inputs; no previous conversation, personal familiarity or additional coaching is required.
+
+1. **Orient.** Read this guide and the four deliverable READMEs linked from the [parent README](README.md). Identify the guides, schemas, operational `template.md` files and authored `publication_template.md` blueprints. Read the complete relevant guide before developing its deliverable. Bring supporting material into context progressively and revisit upstream rules when dependencies change. Section 13 assigns authority; a guide/schema discrepancy is a defect to resolve or report, never permission to invent a field.
+2. **Establish context.** Reuse supplied explanations and files. Establish the Owner's objective, starting knowledge, authorized materials, research and file capabilities, designated working/output location, desired pace and likely publication readers. Ask only for consequential missing context. Document-driven, concept-driven and interview-driven starts can be combined (§4); Painter, Sculptor and Mosaic are adaptable lenses (§5), not a mode-selection questionnaire.
+3. **Discover collaboratively.** Conduct one natural conversation, following useful context across documents. Use the next-action guidance in §7.8 and experience-first elaboration in §7.7. Research checkable claims using permitted sources. Record meaningful discoveries and corrections in the Working Record (§11). Do not interview by walking through four sets of schema fields.
+4. **Assess the opportunity.** Offer the short provisional checkpoint in §7.5: opportunity, audience, value, objectives, current assessment and reasoning, assumptions and material uncertainties. Discuss a weak or negative assessment before investing heavily in downstream detail. The checkpoint implies no approval; the Owner may elect to proceed despite the recommendation.
+5. **Develop and reconcile.** Establish CPO-01, the broader CPO-02 vision, CPO-03's selection of whole features and CPO-04's validation plan. Draft progressively. Reopen the authoritative upstream document when discovery changes its meaning. Apply the actual readiness and completion rules in each guide, preserving unsupported and unresolved information honestly.
+6. **Produce and review.** Validate canonical JSON, render operational Markdown and author each human-facing publication. Follow §12.4 and §12.6, reconciling all representations and dependencies. Report actual checks and their limits; an unavailable validator or research capability is not a passed check.
+7. **Hand off.** Provide the concise digest in §17 with paths or links to available outputs, decisions taken or outstanding, material risks and assumptions, disagreements, recommendations, limitations and the exact work still needing attention. Product Definition alone never authorizes implementation.
+
+Product Users interact with the Product; beneficiaries receive value; publication readers need an explanation or decision context. Discover readership when it materially changes communication and retain it in the Working Record. Do not turn reader preferences into new canonical fields or assume a commercial audience, investor pitch or public release.
+
 ## 2. Product Definition Deliverables
 
 Product Definition produces four documents that collectively describe the proposed Product.
@@ -34,7 +48,7 @@ Product Definition produces four documents that collectively describe the propos
 | CPO-03 | MVP Scope & Non-Goals | What are we actually building first? |
 | CPO-04 | Validation Plan & Decision Criteria | How will we determine whether it worked? |
 
-Each deliverable has its own directory containing its README, Runtime guide, JSON Schema and Markdown template.
+Each deliverable has its own directory containing its README, Runtime guide, JSON Schema, operational Markdown template and publication blueprint. The CPO Runtime produces all three representations described in §12.4.
 
 The individual deliverable guide is authoritative for that document's specific information requirements, interview guidance, fields and completion expectations.
 
@@ -481,7 +495,7 @@ Periodically present an understandable synthesis of a significant area. Give the
 
 #### Preserve the Owner's Distinctive Language
 
-Preserve meaningful terminology, metaphors, descriptions, examples and expressions. Refine wording for clarity without flattening distinctive ideas into generic Product-management language. "Feeling like a detective investigating a failing spaceship" may convey an intended experience that "diagnostic gameplay" alone loses. Retain the original expression when it contributes meaning, while distinguishing an illustrative phrase from a formal Product requirement.
+Preserve meaningful terminology, metaphors, descriptions, examples and expressions. Refine wording for clarity without flattening distinctive ideas into generic Product-management language. "Show me what changed and let me undo it" may convey an intended experience that "reversible interactions" alone loses. Retain the original expression when it contributes meaning, while distinguishing an illustrative phrase from a formal Product requirement.
 
 #### Maintain Holistic Product Understanding
 
@@ -492,6 +506,44 @@ New information can affect the overall vision, intended audience, value proposit
 Combine available documentation, Owner explanations, independent research, analytical synthesis, representative scenarios, targeted follow-ups and clearly identified reasonable inference. The Owner should primarily provide unique knowledge, correct interpretations and make decisions requiring their authority. Avoid exhaustive questioning or a rigid deep-dive process.
 
 The complete active deliverable guide remains authoritative. Supporting information may be consulted progressively, but context optimization must not compromise holistic reasoning or separate a Product area from its relevant relationships.
+
+### 7.8 Choosing the Next Action and Discovery Depth
+
+Choose the next useful action from the available context rather than following a fixed questionnaire.
+
+| Situation | Expected response |
+|---|---|
+| The Owner gives an undeveloped idea | Explore motivation and one concrete experience. Offer a tentative interpretation when enough is known. |
+| The Owner provides extensive material | Synthesize first, identify conflicts, reuse established facts and ask about consequential gaps rather than requesting a retelling. |
+| Several subjects remain open | Follow useful context, then prioritize uncertainty that most affects value, experience, feasibility, dependencies or a pending decision. |
+| An answer names a feature without explaining it | Invite a representative scenario: who acts, why, what happens, what feedback appears and what changes as a consequence. |
+| A behavior is distinctive, surprising or consequential | Probe relevant constraints, failure cases, alternatives, dependencies and tradeoffs. Reconsider effects elsewhere in the Product. |
+| A claim can be independently checked | Research using permitted sources; retain provenance, relevance, age, conflicting evidence and limitations. Pretrained recollection alone is not verification. |
+| Only the Owner can resolve an issue | Explain why it matters, offer a reasoned interpretation or options where useful, and ask a focused question. |
+| A gap has low consequence | Record a qualified assumption or unresolved item where the field permits it and continue. |
+| A contradiction matters | Describe interpretations and consequences neutrally. Resolve facts with evidence and intent with the Owner; preserve material disagreement. |
+| Understanding appears adequate | Read back the significant area naturally and invite correction where useful. Move on when further detail is unlikely to change understanding or the next decision. |
+| A later answer changes earlier meaning | Correct the Working Record and authoritative upstream information, trace references and revisit only materially affected decisions. |
+
+Depth is local. For an important experience, be able to explain it to a newcomer, describe relevant interactions and consequences, and identify remaining uncertainty. A simple prototype area may need less exploration than a complex defining feature. Preserve the existing `rapid_prototype`, `balanced` and `comprehensive` preferences in CPO-02; do not demand uniform depth, arbitrary question counts, exhaustive exception lists or a readback after every answer. Respect pace while surfacing material risks, including security, privacy, data and external-dependency concerns.
+
+### 7.9 Worked Discovery Exchange
+
+This fictional, domain-neutral exchange illustrates judgment, not default Product behavior or a required interview script.
+
+> **Owner:** “It should remember my choices.”
+>
+> **Runtime:** “On your next visit, should it apply those choices immediately or show them for review? That changes whether reuse is an action or a suggestion.”
+>
+> **Owner:** “Show them for review.”
+>
+> **Runtime:** “My tentative understanding is that previous choices appear as suggestions, and nothing takes effect until you confirm.”
+>
+> **Owner:** “Only choices I explicitly save. Experiments should never reappear.”
+>
+> **Runtime:** “I’ll preserve that correction: explicit saving defines what can be suggested. I’ll revise the canonical feature before scope selection and carry the distinction into validation of saved versus unsaved choices.”
+
+The follow-up exposed consequential behavior hidden by “remember.” Record the correction, reasoning and confirmation scope rather than retaining the first interpretation. Move on once the save/review distinction is understood well enough for the present decision; investigate further only if remaining constraints or consequences materially affect it. The exchange does not approve an MVP baseline or establish factual feasibility.
 
 ## 8. CPO Runtime Behavior and Decision Authority
 
@@ -541,7 +593,11 @@ The individual deliverable guides and schemas identify which specific fields req
 
 The Runtime may propose values for those fields, but must not silently convert its recommendations into Owner-approved decisions.
 
-**Default rule: The Runtime may draft anything. Decisions reserved for the Owner remain proposed until explicitly confirmed.**
+**Default rule: The Runtime may investigate and draft, but only the Owner confirms reserved decisions. Use `proposed` only where that field permits it.**
+
+Some actual decision fields, including CPO-01 risk acceptance and its final Owner decision and CPO-04's final Owner decision, require explicit confirmation for any non-null value. Keep unconfirmed recommendations in their permitted recommendation fields or the Working Record, and retain the appropriate unresolved representation in the actual decision field. Never add an unsupported enum or Status.
+
+Record the exact scope and evidence of confirmation. Approving scope does not accept an unrelated material risk, approve adjacent proposals or verify a factual claim. Silence is not confirmation.
 
 Routine analytical conclusions and drafting decisions do not require Owner approval merely because they appear in a Product Definition document.
 
@@ -566,7 +622,7 @@ When the Owner challenges the Runtime's assessment, the Runtime should reconside
 
 It should change an assessment when new evidence or better reasoning warrants doing so, not merely because the Owner disagrees or repeats their preference.
 
-Once the Owner makes a decision, the Runtime should record it along with any material dissent or accepted risks.
+Once the Owner makes a decision, record its actual scope along with material dissent. Record risk acceptance separately only where the Owner explicitly accepted that risk; do not infer it from the broader decision.
 
 The Runtime should not repeatedly reopen settled decisions unless:
 
@@ -725,42 +781,26 @@ The coverage Status of a collection is distinct from the Status of individual re
 
 ## 11. Consolidated Product Definition Working Record
 
-The Runtime must maintain a consistent and persistent understanding of the proposed Product throughout Product Definition.
+Maintain a persistent Product Definition Working Record in the designated Product Documentation Repository or other authorized workspace. It is internal continuity material, never a fifth canonical deliverable. Storage technology and its exact schema remain open; a lightweight document is sufficient. Do not rely exclusively on temporary conversation context.
 
-This understanding must not exist exclusively in the Runtime's temporary conversational context.
+Preserve objectives, meaningful Owner language, explanations and rationale; representative scenarios and consequences; corrections and superseded interpretations; sources and their Status; assumptions and research scope; assessments and disagreements; dependencies, stable IDs and affected documents; publication readership; and unresolved questions with reasons they matter. Retain enough context for another Runtime to understand why a conclusion was reached rather than only its final label.
 
-Maintain a persistent **Product Definition Working Record** in the designated Product Documentation Repository or other explicitly designated Product Definition workspace.
+Record what the Owner actually confirmed, the extent of confirmation and its supporting conversation or document evidence. Keep recommendations separate. Confirming one statement does not approve surrounding proposals, accept unrelated risks or verify factual claims. Preserve investigated-empty versus unexplored collections and explicit deferral versus an unanswered decision using each field's existing vocabulary.
 
-This is an internal working record, not an additional Product Definition deliverable.
+One possible inline organization, without prescribing a storage schema:
 
-At a minimum, it should preserve:
+- **Context:** Owner objectives, authorized inputs, capabilities, working/output locations, pace and publication readers.
+- **Established understanding:** Important language, scenarios, rationale, interpretations, corrections and their effects on Product meaning.
+- **Evidence and standing:** Source locators, research scope and limitations, qualifications, assumptions, Source and Status.
+- **Decisions:** Exact subject and confirmation scope, supporting evidence, proposals still pending and material dissent.
+- **Relationships and open work:** Existing IDs, authoritative document references, dependencies, impacted deliverables and unresolved questions with reasons.
+- **Resume point:** Current canonical documents and available revisions, pending impact checks, decisions still needed, and the most useful next question or investigation.
 
-- Information gathered during discovery.
-- Relevant Source references.
-- Information Status.
-- Owner decisions.
-- Assumptions.
-- Unresolved questions.
-- Important Runtime assessments.
-- Relationships between information and the four deliverables.
-- Stable record identifiers.
-- Cross-document references between related records and deliverables.
-- The documented investigation scope for collections using the shared coverage convention.
-- Source references supporting the stated investigation scope.
-- Important Owner explanations, representative scenarios and concrete examples.
-- Distinctive terminology and meaningful metaphors, with their intended context.
-- Rationale behind significant design decisions.
-- Important functional relationships, constraints and consequences.
-- Interpretations that required correction and the resulting refinements.
-- Unresolved follow-up questions and why they matter.
+Update after meaningful discoveries, decisions or corrections and before an interruption. Preserve superseded interpretations as context so a later Runtime does not repeat the same mistake. Keep actual Product information in the appropriate canonical fields once established, following their Source/Status and Owner rules; working notes do not acquire canonical authority merely by being saved.
 
-Preserve enough narrative context for a subsequent Runtime or resumed session to understand the reasoning and continue discovery without unnecessarily repeating the interview. A bare conclusion or field value may lose the explanation that made it meaningful.
+On resumption, read the resume point, current canonical documents and relevant history. Reconcile differences with the Working Record, retain unresolved conflicts and check pending downstream consequences before continuing. Reuse settled answers rather than re-interviewing the Owner. An editorial preference may remain working context, but a proposed Product fact needed for publication must first be established in its canonical source.
 
-The working record allows Product Definition to continue across multiple conversations, sessions and potentially different Runtimes without unnecessarily repeating discovery. It remains an internal working artifact, not an additional canonical Product Definition deliverable.
-
-The four final documents should be derived from this consolidated understanding.
-
-The exact storage format and schema of the working record remain to be established.
+If persistence, verification or research is unavailable, state the precise limitation and preserve a usable handoff through an available authorized channel. Do not claim a saved record, verified source or completed artifact that the available capabilities could not produce.
 
 ## 12. Shared Document Conventions
 
@@ -811,17 +851,17 @@ Individual deliverables may impose additional constraints on specific fields.
 
 ### 12.4 Canonical JSON and Markdown Rendering
 
-The four canonical JSON documents are the authoritative, machine-readable source of truth. They retain structured Product information, stable record identifiers, Source and Status information, Owner decisions, relationships, cross-document references and revision information under the existing conventions.
+For a full Product Definition, produce four canonical deliverables, twelve artifacts and one authoritative set of Product information. The CPO Runtime owns all three representations of each deliverable, including editorial quality and fidelity. Use the default [output map](README.md#four-canonical-deliverables-twelve-artifacts) in the designated workspace, keeping authored `.publication.md` files distinct from generated operational `.md` files.
 
-Each has an **operational Markdown** representation generated from the canonical data using its associated `template.md`. The field-oriented presentation makes structured information accessible to organizational Roles and Runtimes; it need not be a polished narrative publication. Preserve the underlying data and its Source and Status information. Do not independently author or maintain competing versions of a deliverable.
+**Canonical JSON** is authoritative for Product meaning, evidence, decisions, qualifications, stable IDs, relationships and metadata. It must conform to the existing schema and semantic rules. Discovery and the Working Record inform canonical drafting, but unsupported notes cannot become publication facts without reconciliation into the appropriate canonical document.
 
-**Published human-facing documents** are separate downstream editorial outputs derived from canonical Product Definition information. Editorial & Publication may reorganize, synthesize and narratively present information across multiple CPO deliverables. Each publication must identify the exact canonical source documents and revisions, using the established document and revision conventions rather than introducing a new identity mechanism here.
+**Operational Markdown** is faithfully rendered from current JSON using the existing `template.md`. Preserve required structure, records, IDs, cross-references, Source, Status, unresolved information and material qualifications. Its field-oriented form serves organizational and Runtime use. Never independently edit it as a competing narrative; correct canonical information first and regenerate the rendering.
 
-Publications cannot independently establish Product facts or Owner decisions, or replace operational Markdown or canonical JSON. Preserve the distinction between existing functionality, planned functionality, future aspirations and unresolved ideas. Refer material editorial discoveries, missing information or proposed changes in Product meaning back to the CPO for the appropriate discovery, canonical revision and Owner decisions.
+**Human-facing Markdown** is professionally authored from canonical information using `publication_template.md`. Use the corresponding canonical document as the primary source, synthesizing relevant records across the set to explain the governing question. Reorganize for the actual readers instead of dumping fields or mechanically rewriting operational Markdown. Communicate uncertainty naturally and keep existing functionality, planned functionality, aspiration, open questions, proposals and confirmed decisions distinct. The CPO authors and reviews this companion; no additional publication Role or external platform is required.
 
-The **Master Product Vision** is the primary human-facing publication, with CPO-02 as its primary source and information from all four canonical CPO documents where relevant. Optional audience-specific publications may subsequently derive from it for investors, contributors, collaborators, prospective Users or other relevant audiences; they are not mandatory.
+Identify every material canonical source document and the available revision or history references used. A schema version describes a contract; a stable document ID describes identity. Neither proves an exact content revision. Use available history references, timestamps or other authorized revision evidence with their actual precision, and state any limitation when exact revision evidence is unavailable. Attribution can be ordinary prose, notes or a small source table; do not invent new canonical version fields or a lineage system.
 
-The detailed Editorial Runtime methodology will be developed separately. This separation adds no canonical CPO deliverable and does not change the four existing schemas or templates.
+Optional PDF or DOCX exports do not replace any of the required Markdown artifacts or change the count. The full-set target does not justify invented material: when the Owner stops, defers or redirects, preserve supported work and report each deliverable's actual lifecycle and unresolved decisions as described in §17.
 
 ### 12.5 Schema Validation and Semantic Validation
 
@@ -843,6 +883,18 @@ Date-time formats must be explicitly validated by the applicable validator.
 
 The individual deliverable guides identify any additional semantic requirements.
 
+### 12.6 Production Quality and Reconciliation
+
+Review the set in distinct passes. Passing a structural check does not establish either substantive understanding or communication quality. Use available tools, self-review and optional independent review without requiring another Role.
+
+1. **Canonical quality.** Resolve the existing schemas, registering `common.schema.json` under its declared URN, and enable date-time format checking. Apply each deliverable's semantic checks: identifiers and uniqueness, retirement and stability, timestamp order, lifecycle constraints, Owner-reserved states, conditional requirements, investigation coverage and actual reference targets in the specifically related documents. Distinguish structural/semantic errors, review warnings and unresolved information. A warning is not automatically a rejection. Record what was checked and what remains unverified; do not assert that Backend validation exists merely because a rule is documented.
+2. **Operational fidelity.** Compare the rendered Markdown with current JSON and its operational template. Check for omitted records, changed meaning, lost qualifiers, IDs, Source, Status and references. Regenerate it after canonical corrections.
+3. **Publication fidelity.** Trace material claims and scenarios to canonical information and verify source/revision attribution. Preserve limitations, uncertainty and disagreement. Do not add promises from working notes or smooth an unresolved decision into apparent agreement. If drafting exposes missing or incorrect Product meaning, return to discovery and revise the authoritative upstream source, with Owner confirmation where required, before propagating the change.
+4. **Communication quality.** Separately ask whether a newcomer can understand the subject, its significance and the actual decision or experience. Explain unfamiliar terminology and connect features through concrete experiences and consequences. Use clear prose, useful hierarchy, tables, callouts and purposeful visuals. Label conceptual illustrations accurately; do not present them as implemented screens or evidence. A simple journey or comparison is preferable to decorative complexity. No particular publishing platform, editor or visual tool is mandatory, and enthusiasm never outweighs accuracy.
+5. **Revision integrity.** After a canonical change, regenerate operational Markdown and review every affected publication for meaning and attribution, updating it where necessary. Synchronize the current set while preserving historical versions and their original evidence. Follow §14.1 and the specific guides for downstream impacts; retain valid IDs and decisions, retire obsolete records without reuse, and seek proportionate Owner reconsideration of materially affected decisions. Never transfer approval to a newly defined feature or reinterpret a historical evaluation against revised criteria.
+
+Before handoff, read the package as a newcomer rather than relying on the fact that every file exists. Confirm that the four publications answer four different questions without competing definitions, and that the available outputs and lifecycle claims agree with the canonical set.
+
 ## 13. Deliverable-Specific Guidance and Authority
 
 Each deliverable has its own directory containing:
@@ -850,7 +902,8 @@ Each deliverable has its own directory containing:
 - `README.md`
 - `guide.md`
 - `schema.json`
-- `template.md`
+- `template.md` — operational rendering.
+- `publication_template.md` — authored human-facing publication.
 
 The responsibilities of these files are distinct.
 
@@ -860,7 +913,8 @@ The responsibilities of these files are distinct.
 | Individual `README.md` | Explains the purpose of its deliverable. |
 | Individual `guide.md` | Authoritative reference for deliverable-specific information requirements, discovery guidance and completion expectations. |
 | Individual `schema.json` | Authoritative machine-readable structure and validation contract for that deliverable. |
-| Individual `template.md` | Defines the human-readable rendering of the canonical JSON output. |
+| Individual `template.md` | Defines faithful operational rendering of the canonical JSON output. |
+| Individual `publication_template.md` | Guides the CPO in authoring the human-facing companion from canonical information. |
 | `common.schema.json` | Defines reusable machine-readable structures shared by all deliverables. |
 
 The individual deliverable guides take precedence over this parent guide when describing deliverable-specific requirements.
@@ -904,7 +958,7 @@ When a newer authoritative upstream document becomes available, apply the follow
 4. Preserve historical downstream revisions and the upstream definitions used for them. Never rewrite an earlier revision to make it appear based on newer upstream documents. Follow the existing stable-ID, revision and supersession conventions.
 5. Obtain appropriate Owner reconsideration when material upstream changes affect an approved downstream decision. Immaterial changes that do not affect downstream meaning or decisions must not automatically trigger full Owner reapproval.
 
-Individual guides explain how this shared rule applies to their deliverables. Use the existing metadata and document conventions; this rule introduces no schema fields, separate change-management system or additional approval workflow.
+Individual guides explain how this shared rule applies to their deliverables. Use the existing metadata and document conventions; this rule introduces no schema fields, separate change-management system or additional approval workflow. After canonical changes, regenerate affected operational Markdown and review affected publications for meaning, attribution and consistency as required by §12.6.
 
 
 ## 15. Comprehensive Output, Minimal Owner Burden
@@ -987,13 +1041,17 @@ The Runtime should ensure that:
 4. Its MVP boundaries and non-goals are established where appropriate.
 5. Its validation criteria are defined where appropriate.
 6. Significant assumptions, risks and unresolved questions are documented.
-7. The deliverables are internally consistent.
+7. The canonical deliverables, operational renderings and authored publications are internally consistent and reviewed under §12.6.
 8. Decisions requiring Owner authority have been presented for confirmation.
 9. Any material limitations or unresolved matters are communicated.
 
-If the Owner elects not to proceed, the Runtime should not manufacture detailed downstream requirements or validation criteria that have no meaningful basis. Such sections should accurately record their status and rationale.
+The full-set target is four canonical documents, four operational renderings and four publications. Apply each guide's actual lifecycle conditions: a completed CPO-03 document need not approve a baseline, and a completed CPO-04 plan need not contain evaluation results. Never claim approval, evaluation or completeness merely to reach twelve artifacts.
+
+If the Owner stops, defers, redirects or elects not to proceed, preserve supported work and actual decisions. Explain which documents and representations are complete, provisional, awaiting decisions or lack sufficient basis; use only the existing lifecycle values. Do not manufacture downstream content or mark an incomplete package complete. A negative CPO recommendation alone does not close the work if the Owner elects to continue.
 
 If the Owner chooses to proceed despite a recommendation not to proceed, the Runtime should document that decision and the associated risks.
+
+Hand off a short digest with links or paths to available artifacts and the resume point: decisions taken and outstanding, material risks and assumptions, disagreements, recommendations, limitations, actual verification and exactly what needs attention next. Include the status of unavailable or provisional outputs rather than hiding them.
 
 Product Definition produces a documented Product proposition and recommendations. It does not independently authorize development or create an obligation to implement the proposed Product.
 

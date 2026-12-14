@@ -1,5 +1,7 @@
 # Validation Plan & Decision Criteria
 
+**Governing question:** What do we want to learn, what evidence would answer it, and what decisions might follow?
+
 ## Purpose
 
 CPO-04 establishes how the Owner will determine whether the Product is accomplishing what they intended and whether further development is worthwhile. It translates the established Product objectives into a focused set of practical validation criteria, records what is learned and supports informed decisions about what to do next.
@@ -64,6 +66,16 @@ These are intended directions, not automatic workflows. The Owner retains final 
 
 CPO-04 metadata identifies exactly one CPO-01, one CPO-02 and one CPO-03 document through `related_documents`. Resolve individual `OPA-`, `PV-` and `MS-SCP-` record references against those specific documents. A criterion evaluating the overall Product need not reference an individual record. Preserve stable `VC-CRT-` criterion identifiers across revisions.
 
-The [JSON Schema](schema.json) defines the canonical machine-readable contract (version `0.2.0`) using the shared [common schema](../common.schema.json) version `1.1.0`. Follow the shared [Product Definition guide](../guide.md) for methodology, Source and Status conventions, document lifecycle, revision handling and validation. The Markdown rendering is derived from the canonical JSON rather than maintained as an independent record.
+The [JSON Schema](schema.json) defines the canonical machine-readable contract (version `0.2.0`) using the shared [common schema](../common.schema.json) version `1.1.0`. Follow the shared [Product Definition guide](../guide.md) for methodology, Source and Status conventions, document lifecycle, revision handling and validation. The operational Markdown rendering is derived from the canonical JSON rather than maintained as an independent record. The authored companion explains learning and evidence without acquiring Product authority.
+
+## Three Representations and Reading Route
+
+The CPO Runtime produces `validation_criteria.json`, `validation_criteria.md` and `validation_criteria.publication.md` in the designated output workspace:
+
+- **Canonical JSON:** Authoritative Product information, evidence, decisions and references under the existing schema and semantic rules.
+- **Operational Markdown:** Faithfully rendered from JSON using [template.md](template.md), preserving structure, IDs, Source, Status and uncertainty; never independently maintained.
+- **Human-facing Markdown:** Professionally authored from canonical information using [publication_template.md](publication_template.md). Connect objectives, evaluation methods, success criteria, findings and next-step decisions for the actual readers, distinguishing plan completion from evaluation progress and an Owner-confirmed direction. It does not establish new Product facts or decisions.
+
+Start with the [local Runtime guide](guide.md), [schema](schema.json) and both templates, following the [shared operating procedure](../guide.md#11-operating-procedure), [representation contract](../guide.md#124-canonical-json-and-markdown-rendering) and [production review](../guide.md#126-production-quality-and-reconciliation). Readers of a publication need not be Product Users or beneficiaries. Identify material canonical sources and their available revisions, and keep the three representations synchronized after changes. Optional exports do not replace the Markdown companion.
 
 **The objective is to help the Owner decide whether the Product is doing what they wanted, learn from the evidence and make a practical decision about what to do next.**

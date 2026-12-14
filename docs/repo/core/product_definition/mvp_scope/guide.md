@@ -18,6 +18,8 @@ The CPO Runtime is responsible for investigating the Product Vision, identifying
 
 The Runtime should remain objective and intellectually independent. Its responsibility is not simply to minimize the number of features or agree with every proposed selection. It must help the Owner establish an MVP that meaningfully represents the Product's intended identity and value.
 
+Follow the [shared operating procedure](../guide.md#11-operating-procedure) and read this complete guide before developing the deliverable. The CPO Runtime owns its canonical JSON, generated operational Markdown and authored human-facing companion; use the [publication blueprint](publication_template.md) alongside the unchanged [operational template](template.md). Shared fidelity and communication checks are in [§12.6](../guide.md#126-production-quality-and-reconciliation).
+
 ## 2. Relationship to Other Product Definition Documents
 
 CPO-03 builds upon the information established in CPO-01 and CPO-02.
@@ -689,7 +691,7 @@ The shared common schema is identified by:
 
 Use the exact field names, types, enumerations and record structures established in the schema.
 
-The JSON document is the canonical source of truth. The human-readable Markdown document defined in `template.md` must be generated from that JSON data rather than independently authored and maintained.
+The JSON document is the canonical source of truth. The operational Markdown defined in `template.md` must be generated from that JSON rather than independently maintained. The CPO separately authors the human-facing companion under §13 from canonical information; it cannot redefine features or approval.
 
 ### 11.1 Lifecycle Status
 
@@ -798,3 +800,19 @@ If the Owner requests a revised scope, the Runtime should update the proposed se
 The resulting MVP baseline must be sufficiently focused to support an initial delivery commitment while retaining the integrity of the broader Product Vision.
 
 **The ultimate objective is to identify the minimum coherent collection of foundational features that demonstrates the Product's intended identity, value and experience, and to establish that initial scope through explicit Owner approval.**
+
+## 13. Authoring the MVP Scope Publication
+
+The CPO Runtime authors `mvp_scope.publication.md` using [publication_template.md](publication_template.md), primarily from canonical `mvp_scope.json`. It renders `mvp_scope.md` separately with [template.md](template.md). Follow the shared [representation contract](../guide.md#124-canonical-json-and-markdown-rendering) and [production review](../guide.md#126-production-quality-and-reconciliation).
+
+Answer what is being built first, why it forms a coherent experience and what constitutes delivery. Lead with MVP identity, objectives and actual approval state; connect selected whole features into an understandable initial experience. Explain selection rationale, deliberate deferrals, explicit exclusions, unlisted functionality, tradeoffs, completion conditions and the Owner's decision. Adapt order for the readers rather than reproducing every operational field.
+
+Derive inclusion only from `mvp_scope_selection.scope_decisions`; resolve `source_feature_ref` against the specific CPO-02 document. A publication may explain feature names and functionality from that canonical source with attribution, but neither CPO-03 nor its prose may redefine or partially implement a feature. Check any journey against the actual selection; do not present a broader workflow as supported by fewer features than it requires. If a partial feature is wanted, use §2.4 and §5.5 to revise or split CPO-02 first, preserve history and obtain appropriate confirmation of replacement scope decisions. Check implications for CPO-04.
+
+Keep `included`, `deferred`, `excluded_from_mvp`, unlisted and unresolved states distinct, with proposed versus confirmed disposition separately visible. Unlisted means outside the current MVP by default without an explicit deferral or permanent Product exclusion; it is not an enum or a mandate to inventory omissions. A feature/scope comparison can help communicate boundaries without becoming another requirements register.
+
+Preserve §11.2's approval constraints and explain actual approved conditions. A completed scope document can record a confirmed `revise_and_resubmit` or `deferred` decision without approving a baseline. Neither a Runtime recommendation nor a proposed inclusion establishes approval. Scope approval does not establish implementation or acceptance of unrelated material risks. Explain dependency review warnings and conflicts with Owner-confirmed Vision dispositions accurately rather than silently resolving them through narrative.
+
+Use `scope_rationale_and_coherence` and `mvp_completion_criteria` to explain consequences and when included CPO-02 features are delivered as defined. Do not add Product functionality, acceptance requirements or technical planning. Delivery is distinct from CPO-04's validation of value.
+
+Attribute CPO-03 and every material CPO-02/CPO-01 source with available revision context, especially the definitions against which approval was granted. Apply §2.4 and the [shared downstream rule](../guide.md#141-downstream-document-revisions) after changes. Review whether a newcomer understands the initial experience and boundaries as well as whether claims, decisions and conditions match canonical sources. Return missing meaning to the appropriate authoritative document before updating all three representations.
