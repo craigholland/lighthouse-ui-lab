@@ -1,7 +1,7 @@
 
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lighthouse:core:product-definition:common:1.1.0",
+  "$id": "urn:lighthouse:core:product-definition:common:1.2.0",
   "title": "Lighthouse Product Definition — Shared Schema Definitions",
   "description": "Reusable machine-readable definitions shared by the Product Definition deliverable schemas. Individual deliverable schemas reference these definitions and add their own field constraints, enumerations, record types and document-specific identifiers.",
   "$comment": "Validators must register this schema under its $id when resolving URN references. Enable JSON Schema format assertion/checking for date-time fields. Cross-record uniqueness, timestamp ordering, cross-document reference existence and identifier stability require semantic validation beyond JSON Schema.",
@@ -11,13 +11,14 @@
       "enum": [
         "verified",
         "unverified",
+        "owner_stated",
         "assumption",
         "unresolved",
         "proposed",
         "assessed",
         "owner_confirmed_decision"
       ],
-      "description": "How established the information is or its current decision standing. Source and Status are independent dimensions."
+      "description": "How established the information is or its current decision standing. Source and Status are independent dimensions. owner_stated is directly expressed design intent or preference, attributed to the Owner. It confers neither factual verification nor reserved approval."
     },
     "sourceType": {
       "type": "string",
@@ -91,6 +92,22 @@
         }
       ]
     },
+    "ownerAttribution": {
+      "contains": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "owner_conversation",
+              "owner_supplied_document"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      }
+    },
     "fieldEnvelope": {
       "type": "object",
       "properties": {
@@ -125,6 +142,24 @@
               "source": {
                 "minItems": 1
               }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "owner_stated"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {"not": {"type": "null"}},
+              "source": {"$ref": "#/$defs/ownerAttribution"}
             }
           }
         }

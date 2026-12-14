@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lighthouse:core:product-definition:opportunity:0.2.0",
+  "$id": "urn:lighthouse:core:product-definition:opportunity:0.3.0",
   "title": "Product Opportunity Assessment",
   "description": "Canonical machine-readable data contract for a Product Opportunity Assessment. Shared structures are defined in common.schema.json. The completed JSON instance is authoritative; template.md defines its human-readable rendering.",
   "type": "object",
@@ -87,7 +87,7 @@
     "referenceListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
         },
         {
           "properties": {
@@ -110,12 +110,12 @@
           "$ref": "#/$defs/audienceGroupId"
         },
         "group_name": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/textField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/textField"
         },
         "relationship_types": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -140,15 +140,15 @@
           ]
         },
         "characteristics": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "needs_and_goals": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField"
         },
         "priority": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionEnumField"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionEnumField"
             },
             {
               "type": "object",
@@ -188,12 +188,12 @@
           "$ref": "#/$defs/productAnalogueId"
         },
         "reference_name": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/textField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/textField"
         },
         "reference_level": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -220,12 +220,12 @@
           ]
         },
         "aspects_of_interest": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField"
         },
         "desired_treatment": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -249,7 +249,7 @@
           ]
         },
         "runtime_analysis": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         }
       },
       "required": [
@@ -270,12 +270,12 @@
           "$ref": "#/$defs/productAlternativeId"
         },
         "alternative_name": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/textField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/textField"
         },
         "alternative_type": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -303,16 +303,16 @@
           ]
         },
         "description": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "strengths": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField"
         },
         "limitations": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField"
         },
         "relevance": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         }
       },
       "required": [
@@ -336,7 +336,7 @@
         "resource_category": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -363,10 +363,10 @@
           ]
         },
         "description": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "rough_estimate": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/textField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/textField"
         }
       },
       "required": [
@@ -385,15 +385,15 @@
           "$ref": "#/$defs/riskId"
         },
         "risk_description": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "potential_impact": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "significance": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -416,10 +416,14 @@
           ]
         },
         "potential_response": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "owner_accepted": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionBooleanField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionBooleanField"
+        },
+        "owner_acceptance_scope": {
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionTextField",
+          "description": "Confirmed boundary of an explicit acceptance or decline of risk exposure. Record what the decision covers and any material limit."
         }
       },
       "required": [
@@ -430,7 +434,64 @@
         "potential_response",
         "owner_accepted"
       ],
-      "description": "Each record has a stable ID that must not be reused after removal."
+      "description": "Each record has a stable ID that must not be reused after removal.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "owner_accepted": {
+                "properties": {
+                  "value": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "owner_acceptance_scope"
+            ],
+            "properties": {
+              "owner_acceptance_scope": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "status": {
+                    "const": "owner_confirmed_decision"
+                  },
+                  "source": {
+                    "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerAttribution"
+                  }
+                }
+              },
+              "owner_accepted": {
+                "properties": {
+                  "source": {
+                    "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerAttribution"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "owner_acceptance_scope": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  },
+                  "status": {
+                    "const": "unresolved"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "assumptionRecord": {
       "type": "object",
@@ -440,12 +501,12 @@
           "$ref": "#/$defs/assumptionId"
         },
         "assumption": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "importance": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -467,7 +528,7 @@
           ]
         },
         "validation_needed": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/booleanField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/booleanField"
         }
       },
       "required": [
@@ -486,15 +547,15 @@
           "$ref": "#/$defs/unresolvedQuestionId"
         },
         "question": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "why_it_matters": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "likely_resolution": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -529,7 +590,7 @@
     "audienceGroupListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
         },
         {
           "properties": {
@@ -547,7 +608,7 @@
     "productAnalogueListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
         },
         {
           "properties": {
@@ -565,7 +626,7 @@
     "productAlternativeListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/coverageFieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/coverageFieldEnvelope"
         },
         {
           "properties": {
@@ -583,7 +644,7 @@
     "resourceNeedListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
         },
         {
           "properties": {
@@ -601,7 +662,7 @@
     "riskRecordListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/coverageFieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/coverageFieldEnvelope"
         },
         {
           "properties": {
@@ -619,7 +680,7 @@
     "assumptionRecordListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/coverageFieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/coverageFieldEnvelope"
         },
         {
           "properties": {
@@ -637,7 +698,7 @@
     "unresolvedQuestionListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/coverageFieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/coverageFieldEnvelope"
         },
         {
           "properties": {
@@ -660,7 +721,7 @@
           "$ref": "#/$defs/supportingHypothesisId"
         },
         "hypothesis": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         }
       },
       "required": [
@@ -671,7 +732,7 @@
     "supportingHypothesisListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
         },
         {
           "properties": {
@@ -689,7 +750,7 @@
     "audienceGroupId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -701,7 +762,7 @@
     "productAnalogueId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -713,7 +774,7 @@
     "productAlternativeId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -725,7 +786,7 @@
     "resourceNeedId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -737,7 +798,7 @@
     "riskId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -749,7 +810,7 @@
     "assumptionId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -761,7 +822,7 @@
     "unresolvedQuestionId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -773,7 +834,7 @@
     "evidenceId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -785,7 +846,7 @@
     "supportingHypothesisId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -797,7 +858,7 @@
     "metadata": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/metadata"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/metadata"
         },
         {
           "type": "object",
@@ -806,7 +867,7 @@
               "const": "product_opportunity_assessment"
             },
             "schema_version": {
-              "const": "0.2.0"
+              "const": "0.3.0"
             }
           }
         }
@@ -825,12 +886,12 @@
       "additionalProperties": false,
       "properties": {
         "primary_objective": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionNarrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionNarrativeField"
         },
         "objective_categories": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionEnumListField"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionEnumListField"
             },
             {
               "type": "object",
@@ -856,13 +917,13 @@
           ]
         },
         "desired_outcomes": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionStringListField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionStringListField"
         },
         "owner_priorities": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionStringListField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionStringListField"
         },
         "owner_success_definition": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionNarrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionNarrativeField"
         }
       },
       "required": [
@@ -878,24 +939,24 @@
       "additionalProperties": false,
       "properties": {
         "problem_statement": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "current_context": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "problem_frequency": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         },
         "problem_impact": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "current_workarounds": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "consequences_if_unaddressed": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         },
         "problem_evidence": {
@@ -916,7 +977,7 @@
       "additionalProperties": false,
       "properties": {
         "audience_summary": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "audience_groups": {
           "$ref": "#/$defs/audienceGroupListField"
@@ -942,10 +1003,10 @@
           "description": "Required. May be empty when no alternatives are identified; research scope and limitations should be documented."
         },
         "landscape_summary": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "differentiation_summary": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional. How the proposed Product differs, or why differentiation is not an objective."
         }
       },
@@ -961,25 +1022,25 @@
       "additionalProperties": false,
       "properties": {
         "why_now": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         },
         "why_this_owner_or_organization": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         },
         "unique_advantages": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "expected_value_to_audience": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionNarrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionNarrativeField"
         },
         "expected_value_to_owner_or_organization": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "opportunity_rationale": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         }
       },
       "required": [
@@ -995,22 +1056,22 @@
       "additionalProperties": false,
       "properties": {
         "sustainability_approach": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionNarrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionNarrativeField"
         },
         "adoption_path": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         },
         "adoption_channels": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "adoption_barriers": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "ongoing_operational_needs": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         }
       },
@@ -1027,7 +1088,7 @@
         "opportunity_scope": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -1053,11 +1114,11 @@
           ]
         },
         "estimated_reach": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional. Qualitative or quantitative estimate."
         },
         "significance_assessment": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         }
       },
       "required": [
@@ -1072,12 +1133,12 @@
       "additionalProperties": false,
       "properties": {
         "preliminary_resource_summary": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "preliminary_effort_level": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -1104,17 +1165,17 @@
           "description": "Conditional."
         },
         "constraints": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "dependencies": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "preliminary_feasibility": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -1140,7 +1201,7 @@
         "prototype_poc_status": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -1164,15 +1225,15 @@
           ]
         },
         "prototype_poc_summary": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         },
         "prototype_poc_findings": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         },
         "prototype_poc_recommendation": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         }
       },
@@ -1212,7 +1273,7 @@
       "additionalProperties": false,
       "properties": {
         "primary_opportunity_hypothesis": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "supporting_hypotheses": {
           "$ref": "#/$defs/supportingHypothesisListField"
@@ -1229,12 +1290,12 @@
       "additionalProperties": false,
       "properties": {
         "assessment_summary": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "recommendation": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -1285,28 +1346,28 @@
           ]
         },
         "recommendation_rationale": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         },
         "strengths": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "concerns": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "conditions_or_prerequisites": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "recommended_next_steps": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional."
         },
         "owner_decision": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "properties": {
@@ -1359,7 +1420,7 @@
           ]
         },
         "owner_decision_rationale": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Conditional."
         }
       },

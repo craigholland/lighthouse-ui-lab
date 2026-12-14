@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lighthouse:core:product-definition:mvp-scope:0.2.0",
+  "$id": "urn:lighthouse:core:product-definition:mvp-scope:0.3.0",
   "title": "Lighthouse Product Definition — MVP Scope & Non-Goals",
   "description": "Machine-readable contract for CPO-03, MVP Scope & Non-Goals. The document selects a focused set of existing CPO-02 Product Vision features to form a coherent initial release. It does not define new Product functionality or requirements.",
-  "$comment": "Register common.schema.json under urn:lighthouse:core:product-definition:common:1.1.0 when resolving external references. Enable date-time format checking. Semantic validation must verify related-document existence and types; resolve each source_feature_ref in the specifically related CPO-02 document; enforce unique scope decision record IDs and unique source_feature_ref values within the scope decision collection; validate cross-document and cross-record references; and verify identifier stability across revisions where prior versions are available. Flag included features whose own or associated capability's Owner-confirmed CPO-02 Discovery Coverage disposition is intentionally_deferred, explicitly_excluded or determined_unnecessary for resolution. Recorded depends_on capability relationships without an included feature from the target capability produce a CPO review warning, not an automatic schema rejection.",
+  "$comment": "Register common.schema.json under urn:lighthouse:core:product-definition:common:1.2.0 when resolving external references. Enable date-time format checking. Semantic validation must verify related-document existence and types; resolve each source_feature_ref in the specifically related CPO-02 document; enforce unique scope decision record IDs and unique source_feature_ref values within the scope decision collection; validate cross-document and cross-record references; and verify identifier stability across revisions where prior versions are available. Flag included features whose own or associated capability's Owner-confirmed CPO-02 Discovery Coverage disposition is intentionally_deferred, explicitly_excluded or determined_unnecessary for resolution. Recorded depends_on capability relationships without an included feature from the target capability produce a CPO review warning, not an automatic schema rejection.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -17,7 +17,7 @@
       "additionalProperties": false,
       "properties": {
         "mvp_name": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionTextField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionTextField",
           "description": "Owner-reserved name or designation for this MVP. A Runtime proposal remains proposed until confirmed by the Owner."
         },
         "release_intent": {
@@ -37,15 +37,15 @@
       "additionalProperties": false,
       "properties": {
         "primary_objective": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionNarrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionNarrativeField",
           "description": "Owner-reserved primary objective for the MVP."
         },
         "supporting_objectives": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionStringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionStringListField",
           "description": "Conditional Owner-reserved supporting objectives for the initial release."
         },
         "vision_alignment": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Runtime assessment of how the proposed MVP subset represents and advances the established Product Vision."
         }
       },
@@ -63,7 +63,7 @@
         "scope_decisions": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "type": "object",
@@ -91,19 +91,19 @@
       "additionalProperties": false,
       "properties": {
         "scope_summary": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Concise summary of the proposed MVP subset."
         },
         "minimum_coherent_experience": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Explain how the selected features work together to demonstrate the Product's identity, intended value and defining experience."
         },
         "scope_rationale": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Explain why these particular features were selected for the initial release."
         },
         "scope_tradeoffs": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional list of significant compromises resulting from the selected scope."
         }
       },
@@ -120,11 +120,11 @@
       "additionalProperties": false,
       "properties": {
         "completion_definition": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Definition of what constitutes delivery of the approved MVP scope, including the expectation that included features are delivered according to their CPO-02 definitions."
         },
         "completion_conditions": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField",
           "description": "Conditional general delivery-level conditions. These must not add or redefine Product functionality or requirements already established in CPO-02."
         }
       },
@@ -139,7 +139,7 @@
       "additionalProperties": false,
       "properties": {
         "scope_recommendation": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "CPO Runtime's assessment and recommendation concerning the proposed MVP scope."
         },
         "scope_decision": {
@@ -147,11 +147,11 @@
           "description": "Owner-reserved decision concerning the proposed MVP baseline. Null with unresolved status means no decision has been established."
         },
         "decision_rationale": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionNarrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionNarrativeField",
           "description": "Owner-provided rationale for the scope decision, or a Runtime proposal awaiting Owner confirmation."
         },
         "approval_conditions": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionStringListField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionStringListField",
           "description": "Conditional Owner-reserved conditions attached to approval. Conditions must refer to established scope or delivery matters and must not introduce new Product definitions."
         }
       },
@@ -193,7 +193,7 @@
               "approval_conditions": {
                 "allOf": [
                   {
-                    "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionStringListField"
+                    "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionStringListField"
                   },
                   {
                     "type": "object",
@@ -496,7 +496,7 @@
     "metadata": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/metadata"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/metadata"
         },
         {
           "type": "object",
@@ -505,7 +505,7 @@
               "const": "mvp_scope_and_non_goals"
             },
             "schema_version": {
-              "const": "0.2.0"
+              "const": "0.3.0"
             },
             "related_documents": {
               "type": "array",
@@ -566,7 +566,7 @@
     "scopeDecisionId": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
         },
         {
           "type": "string",
@@ -578,7 +578,7 @@
     "featureReferenceField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/textField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/textField"
         },
         {
           "type": "object",
@@ -596,7 +596,7 @@
     "scopeDispositionField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionEnumField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionEnumField"
         },
         {
           "type": "object",
@@ -664,7 +664,7 @@
           "$ref": "#/$defs/scopeDispositionField"
         },
         "rationale": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField"
         }
       },
       "required": [
@@ -678,7 +678,7 @@
     "releaseIntentField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionEnumField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionEnumField"
         },
         {
           "type": "object",
@@ -737,7 +737,7 @@
     "scopeApprovalDecisionField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionEnumField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionEnumField"
         },
         {
           "type": "object",
