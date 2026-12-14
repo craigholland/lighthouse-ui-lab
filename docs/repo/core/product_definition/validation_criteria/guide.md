@@ -16,6 +16,8 @@ The resulting document should conform to the standardized structure defined in `
 
 The overall Product Definition methodology established in `../guide.md` continues to apply. This document provides the additional instructions specific to CPO-04.
 
+Follow the [shared operating procedure](../guide.md#11-operating-procedure) and read this complete guide before developing the deliverable. The CPO Runtime owns its canonical JSON, generated operational Markdown and authored human-facing companion; use the [publication blueprint](publication_template.md) alongside the unchanged [operational template](template.md). Shared fidelity and communication checks are in [§12.6](../guide.md#126-production-quality-and-reconciliation).
+
 ## 2. Relationship to Other Product Definition Documents
 
 CPO-04 is the fourth and final Product Definition deliverable.
@@ -500,7 +502,7 @@ The following fields are Owner-reserved:
 
 The Runtime may propose values and help refine their wording.
 
-However, non-null values must remain `proposed` until explicitly confirmed by the Owner, according to the applicable schema constraints.
+Use `proposed` only where the specific Owner-reserved field permits it. The actual `owner_decision` requires `owner_confirmed_decision` for any non-null value; pending recommendations belong in the appropriate CPO recommendation or Working Record, not as proposed Owner decisions. A null actual decision remains `unresolved`. Other permitted proposals await explicit Owner confirmation of the particular subject.
 
 The following are Runtime assessments or descriptive information:
 
@@ -688,3 +690,19 @@ The Runtime should present a concise review summary identifying:
 The Owner should be able to understand the Validation Plan without having to navigate a complicated research or reporting framework.
 
 **The ultimate objective is to help the Owner determine whether the Product is doing what they wanted, learn from the available evidence and make a practical decision about what to do next.**
+
+## 11. Authoring the Validation Publication
+
+The CPO Runtime authors `validation_criteria.publication.md` using [publication_template.md](publication_template.md), primarily from canonical `validation_criteria.json`. It renders `validation_criteria.md` separately with [template.md](template.md). Follow the shared [representation contract](../guide.md#124-canonical-json-and-markdown-rendering) and [production review](../guide.md#126-production-quality-and-reconciliation).
+
+Answer what the Owner wants to learn, what evidence would answer it and what decisions might follow. Move from learning objectives and significance to the meaning of success, practical evaluation, individual criteria, progress and findings, uncertainty, recommendation and actual Owner decision. Explain unfamiliar terms and adapt detail to the readers without assuming commercial metrics or formal research.
+
+Connect each meaningful `VC-CRT-` criterion's objective, evaluation method, expected observations and success criteria. Expected evidence and potentially misleading observations are explanations grounded in existing methods and findings, not new fields or invented evaluations. If these details materially matter and are missing, revisit discovery and the appropriate canonical narratives. Preserve related upstream references; a simple objective/method/success table can clarify relationships while retaining proposed versus confirmed success criteria.
+
+Use §9's exact plan lifecycle distinctions. A completed initial plan has the Owner-confirmed primary objective and success criteria required by the schema; evaluation and the final direction decision can still be unresolved. Unevaluated criteria have null outcomes with Status `unresolved`. Preserve `satisfied`, `partially_satisfied`, `not_satisfied` and `inconclusive` with Status `assessed` or `owner_confirmed_decision`; an inconclusive result requires an evaluation that actually occurred. Substantive findings must support every non-null outcome. Do not manufacture results or an inconclusive outcome merely to make a publication feel finished.
+
+Keep findings, `cpo_recommendation` and `owner_decision` distinct. A non-null CPO recommendation requires nonblank evaluation summary and rationale; it may recommend `defer` because evidence is not yet available. Explain the implications of continue, expand, revise, discontinue or defer without initiating action automatically. Preserve a different Owner choice and its actual confirmation.
+
+Communicate §5's success-criteria history warnings and §8.3's uncovered high-importance assumption warnings as review matters, not schema rejections. Preserve original evidence and outcomes against their original criteria and upstream definitions. Use §6.7 and the shared revision rule when the Vision or scope changes; do not reinterpret history to support a more favorable narrative.
+
+Identify all material canonical source documents and available revision evidence, including evaluation context. Review whether a newcomer can distinguish learning intentions, actual observations, limits and decisions independently from traceability checks. Missing evidence remains missing; if publication reveals unsupported Product meaning, revise its authoritative canonical source before regenerating operational Markdown and updating affected publications.

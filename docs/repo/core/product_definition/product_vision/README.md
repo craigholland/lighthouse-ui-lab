@@ -1,5 +1,7 @@
 # Product Vision & PR/FAQ
 
+**Governing question:** What is the complete envisioned Product, how would someone experience it, and why would it matter?
+
 ## Purpose
 
 The Product Vision & PR/FAQ document describes the Product the Owner ultimately wants to create.
@@ -22,14 +24,17 @@ The Product Vision establishes a common understanding of:
 - What principles should guide its design and experience.
 - What makes the Product valuable and how it relates to existing alternatives.
 
-This document serves two related purposes:
+CPO-02 is the authoritative Product definition within the four-document set: identity, capabilities, functionality and intended experience. The CPO Runtime also authors a human-facing Product Vision from that canonical information, making its experiences and relationships understandable without creating another source of Product authority.
 
-- **Authoritative Product Definition:** CPO-02 establishes the complete Product Vision for the Organization: its identity, capabilities, functionality and intended experience, within the four-document Product Definition.
-- **Foundation for Human-Facing Publication:** Its canonical information provides the primary foundation for a compelling **Master Product Vision** through the separate downstream Editorial & Publication process.
+## Three Representations and Reading Route
 
-Canonical JSON is authoritative, and its operational Markdown is organized for structured organizational and Runtime consumption. The published Master Product Vision is organized for human comprehension and engagement. It derives from the canonical Product Definition, remains traceable to its exact source documents and revisions, and does not replace it or independently establish Product facts or Owner decisions.
+The CPO Runtime produces `product_vision.json`, `product_vision.md` and `product_vision.publication.md` in the designated output workspace:
 
-CPO-02 also provides the conceptual foundation for subsequent product planning and development activities. Detailed Editorial Runtime methodology is established separately.
+- **Canonical JSON:** Authoritative Product information, evidence, decisions and references under the existing schema and semantic rules.
+- **Operational Markdown:** Faithfully rendered from JSON using [template.md](template.md), preserving structure, IDs, Source, Status and uncertainty; never independently maintained.
+- **Human-facing Markdown:** Professionally authored from canonical information using [publication_template.md](publication_template.md). Show how the envisioned Product works as a whole through meaningful scenarios, interactions and consequences; distinguish the complete vision from the MVP and from implementation. It does not establish new Product facts or decisions.
+
+Start with the [local Runtime guide](guide.md), [schema](schema.json) and both templates, following the [shared operating procedure](../guide.md#11-operating-procedure), [representation contract](../guide.md#124-canonical-json-and-markdown-rendering) and [production review](../guide.md#126-production-quality-and-reconciliation). Readers of a publication need not be Product Users or beneficiaries. Identify material canonical sources and their available revisions, and keep the three representations synchronized after changes. Optional exports do not replace the Markdown companion.
 
 ## What It Produces
 
@@ -78,7 +83,7 @@ The Owner may provide extensive details about capabilities, features, workflows,
 
 It determines which portions of the broader Product Vision will be delivered in the initial release, which will be deferred and which will be excluded.
 
-CPO-03 should reference the established capabilities and features from CPO-02 rather than redefining them.
+CPO-03 selects whole established CPO-02 features using `PV-FTR-` identifiers, considering their capability relationships without independently selecting or redefining capabilities.
 
 The Product Vision should not be artificially restricted by anticipated MVP limitations.
 
@@ -105,12 +110,12 @@ The Owner retains authority over the Product's direction and fundamental vision.
 
 The PR/FAQ component provides a way to communicate and critically examine the Product proposition.
 
-The hypothetical press release describes the Product as if it had launched. It is optional when inappropriate to the nature of the Product, particularly for personal, internal, research and infrastructure-oriented initiatives.
+The hypothetical press release describes the Product as if it had launched. Canonical `press_release` is permitted and required only when applicability is `applicable` with Status `owner_confirmed_decision`; it is prohibited in every other case. Proposed, undetermined, null or negative applicability never permits one. The authored human-facing Product Vision remains a required companion for the full output set regardless of applicability.
 
 The FAQ is a standard component and includes two perspectives:
 
-- **External FAQ:** Addresses questions prospective Users, customers, beneficiaries and other external stakeholders might ask.
-- **Internal FAQ:** Addresses questions the Owner, Organization and people involved in developing, operating or supporting the Product might ask.
+- **External FAQ:** Conditional material addressing relevant questions from prospective Users, customers, beneficiaries and other external stakeholders.
+- **Internal FAQ:** Standard material addressing questions the Owner, Organization and people developing, operating or supporting the Product might ask.
 
 Both should address difficult questions honestly. Unknown answers, limitations and unresolved concerns must be acknowledged rather than concealed or invented.
 

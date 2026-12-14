@@ -1,5 +1,9 @@
 # Product Opportunity Assessment
 
+**Governing question:** Why should this Product exist, and is pursuing it worthwhile given the Owner's actual objectives?
+
+Use authorized Owner input, supplied materials and proportionate independent research. There is no preceding CPO deliverable; its findings become authoritative opportunity context for CPO-02, CPO-03 and CPO-04.
+
 ## Purpose
 
 The Product Opportunity Assessment establishes why a proposed Product should exist and whether pursuing it is worthwhile in the context of the Owner's objectives.
@@ -47,13 +51,15 @@ The Runtime must distinguish facts, research findings, assumptions, assessments 
 
 Any of these recommendations may represent a successful assessment.
 
-## Document Artifacts and Source of Truth
+## Three Representations and Reading Route
 
-A completed Product Opportunity Assessment is maintained as a canonical JSON document conforming to `schema.json`. The completed JSON instance is the authoritative record of the assessment's structured information.
+The CPO Runtime produces `opportunity.json`, `opportunity.md` and `opportunity.publication.md` in the designated output workspace:
 
-`template.md` defines the human-readable presentation of that JSON data. It is a rendering specification, not a second independently authored source of truth. The Markdown assessment should be generated from the canonical JSON instance.
+- **Canonical JSON:** Authoritative Product information, evidence, decisions and references under the existing schema and semantic rules.
+- **Operational Markdown:** Faithfully rendered from JSON using [template.md](template.md), preserving structure, IDs, Source, Status and uncertainty; never independently maintained.
+- **Human-facing Markdown:** Professionally authored from canonical information using [publication_template.md](publication_template.md). Explain the strongest supported case for pursuit and the most important reason for caution, preserving motivation, evidence and the actual Owner decision. It does not establish new Product facts or decisions.
 
-`guide.md` instructs the CPO Runtime how to gather, assess and record the information. The JSON Schema defines the machine-readable contract; the template defines how the completed assessment is presented to people.
+Start with the [local Runtime guide](guide.md), [schema](schema.json) and both templates, following the [shared operating procedure](../guide.md#11-operating-procedure), [representation contract](../guide.md#124-canonical-json-and-markdown-rendering) and [production review](../guide.md#126-production-quality-and-reconciliation). Readers of a publication need not be Product Users or beneficiaries. Identify material canonical sources and their available revisions, and keep the three representations synchronized after changes. Optional exports do not replace the Markdown companion.
 
 The current schema version is `0.2.0`.
 

@@ -14,6 +14,8 @@ The resulting document must conform to the standardized structure defined in `sc
 
 The overall Product Definition methodology established in `../guide.md` continues to apply. This document provides the additional instructions specific to CPO-02.
 
+Follow the [shared operating procedure](../guide.md#11-operating-procedure) and read this complete guide before developing the deliverable. The CPO Runtime owns its canonical JSON, generated operational Markdown and authored human-facing companion; use the [publication blueprint](publication_template.md) alongside the unchanged [operational template](template.md). Shared fidelity and communication checks are in [§12.6](../guide.md#126-production-quality-and-reconciliation).
+
 ## 2. Relationship to Other Product Definition Documents
 
 CPO-02 builds upon the Product Opportunity Assessment established in CPO-01.
@@ -704,7 +706,7 @@ Use the existing Discovery Coverage `detail_level` values to describe the unders
 
 These are expectations for understanding, not new fields, new classifications or a requirement to reach `detailed` everywhere. Use the parent deep-dive dimensions to investigate material gaps without inventing details or forcing exhaustive decomposition.
 
-Names and generic restatements are insufficient when specifics materially define the experience. "Remote Drone Deployment" alone does not explain which equipment, communication limits, resources, environmental conditions or operational constraints matter, or the consequences of deployment. Investigate the relevant details and record them using the existing narrative fields and independent functional collections.
+Names and generic restatements are insufficient when specifics materially define the experience. "Remember My Choices" alone does not explain which choices are retained, when they are offered again, what confirmation is needed or what changes as a consequence. Investigate the relevant details and record them using the existing narrative fields and independent functional collections.
 
 Keep each collection's meaning distinct as defined in Sections 10.1–10.8. Read them together: a workflow can show several features cooperating, behaviors describe conditional responses, Use Cases show meaningful situations, Interaction Patterns describe reusable action and feedback, and Capability Relationships express connections between major areas. Do not duplicate one record across collections merely to fill them or turn their relationships into a mandatory decomposition hierarchy.
 
@@ -1024,9 +1026,9 @@ A verified empty collection must not be used to imply that an area was investiga
 
 The JSON document is the canonical source of truth.
 
-The corresponding Markdown document must be generated from the canonical JSON data using the presentation structure established in `template.md`.
+The corresponding operational Markdown document must be generated from canonical JSON using `template.md`. The CPO separately authors the human-facing publication under §18; it does not replace this rendering or acquire canonical authority.
 
-The Runtime must not independently author and maintain competing JSON and Markdown versions of the same Product Vision.
+The Runtime must not independently edit operational Markdown or let authored publication prose establish competing Product meaning. Correct canonical information first, then synchronize both Markdown representations.
 
 ## 17. Review and Completion
 
@@ -1092,3 +1094,17 @@ The required level of detail is determined by the Owner's objectives and discove
 CPO-02 must not impose MVP scope limitations or create implementation commitments.
 
 **The objective is to capture the richest and most coherent Product Vision the Owner wishes to develop, while preserving the flexibility to move quickly and begin prototyping without unnecessary discovery overhead.**
+
+## 18. Authoring the Product Vision Publication
+
+The CPO Runtime authors `product_vision.publication.md` from canonical `product_vision.json` using [publication_template.md](publication_template.md). It also renders `product_vision.md` with [template.md](template.md). Apply the shared [representation contract](../guide.md#124-canonical-json-and-markdown-rendering) and [production review](../guide.md#126-production-quality-and-reconciliation). The human-facing vision is a separate required companion for the full set regardless of press release applicability.
+
+Answer what the complete envisioned Product is, how someone would experience it and why it matters. Make this companion expressive through established scenarios, important Owner language, connected interactions, feedback and consequences. Do not flatten distinctive behavior into feature labels or invent missing interactions to make a story smoother. Use §17.1's Product Vision Fidelity Review for the underlying meaning and again when assessing the publication.
+
+Build a narrative from identity and inspiration through vision, audience and need, a representative experience, capabilities and functionality, differentiation, principles, significant workflows/use cases and relevant FAQs. Adapt order and local depth to the readers. Draw Product meaning primarily from CPO-02; resolve audience, analogy, alternatives and evidence against the specifically related CPO-01. Use established CPO-03 scope only to explain the initial subset, keeping pending proposals visible and the broader vision distinct from delivery promises.
+
+Preserve the functional model: capabilities, features, behaviors, workflows, use cases, interaction patterns and capability relationships are independent, linked descriptions. A journey or conceptual relationship diagram can explain how they cooperate without inventing an implementation or decomposition hierarchy. Keep material constraints and tradeoffs, Discovery Coverage dimensions and the difference between unexplored, deferred, excluded and unnecessary areas visible. No particular illustration or publishing tool is required.
+
+The §13.1 rule remains exact: canonical `press_release` is permitted and required only for `applicable` with Status `owner_confirmed_decision`, and prohibited otherwise. Proposed applicability, `undetermined`, null or `not_applicable` never permits one. The publication is not an alternative way to generate a prohibited press release. Internal and external FAQ material should suit the actual readers, preserving difficult answers and uncertainty; external FAQ remains conditional and Internal FAQ remains standard. Do not invent endorsements, adoption, uniqueness, investment invitations or public availability. Include a participation invitation only where canonical intent and current stage support it.
+
+Identify every materially used canonical source and available revision evidence, without equating stable IDs or schema versions with content revisions. Review publication fidelity and newcomer comprehension independently. An unsupported promise or a newly discovered experience detail belongs back in discovery and canonical reconciliation, not solely in polished prose. After a canonical change, regenerate operational Markdown and review this publication and affected downstream deliverables under the shared revision rule.

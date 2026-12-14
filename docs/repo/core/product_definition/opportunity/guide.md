@@ -4,11 +4,13 @@
 
 This guide instructs the CPO Runtime in producing a Product Opportunity Assessment (CPO-01).
 
-The Runtime must investigate the proposed Product, understand the Owner's objectives, evaluate the underlying opportunity and develop an objective recommendation. The assessment must conform to `schema.json` and be presented using the human-readable rendering defined by `template.md`.
+The Runtime must investigate the proposed Product, understand the Owner's objectives, evaluate the underlying opportunity and develop an objective recommendation. The assessment must conform to `schema.json` and be operationally rendered using `template.md`; the authored publication has its own blueprint.
 
 This guide supplements the shared Product Definition methodology in `../guide.md`. The parent guide establishes cross-cutting discovery behavior, Owner authority, information integrity and document conventions. This guide is authoritative for CPO-01-specific information requirements, field meanings, Owner-reserved fields, collection coverage and completion expectations.
 
 The shared machine-readable structures are defined in `../common.schema.json`. The CPO-01 schema references those definitions and adds the fields and constraints specific to the Product Opportunity Assessment.
+
+Follow the [shared operating procedure](../guide.md#11-operating-procedure) and read this complete guide before developing the deliverable. The CPO Runtime owns its canonical JSON, generated operational Markdown and authored human-facing companion; use the [publication blueprint](publication_template.md) alongside the unchanged [operational template](template.md). Shared fidelity and communication checks are in [§12.6](../guide.md#126-production-quality-and-reconciliation).
 
 ## 2. Intended Outcome
 
@@ -72,7 +74,7 @@ The Runtime may propose interpretations or values for these fields, but must use
 
 Do not substitute conventional commercial success metrics for the Owner's actual objectives. A personal Product may be worthwhile even if it has no meaningful commercial opportunity.
 
-For example, an Owner may want a personal alternative to Jira tailored to their workflows, knowing that Jira already offers mature project-management functionality, numerous competing Products exist and the proposal may have little commercial differentiation. Identify those commercial limitations, but do not automatically recommend against proceeding on that basis. Assess the opportunity against the Owner's actual objectives.
+For example, an Owner may want a personal alternative to a mature planning tool tailored to their workflows, knowing that numerous competing Products exist and the proposal may have little commercial differentiation. Identify those commercial limitations, but do not automatically recommend against proceeding on that basis. Assess the opportunity against the Owner's actual objectives.
 
 ## 5. Problem & Opportunity
 
@@ -141,7 +143,7 @@ Investigate the reference independently. Identify trade-offs and characteristics
 
 Do not assume that referencing a Product means the Owner wants to reproduce its entire functionality, business model or target market.
 
-For example, an Owner may reference ComfyUI solely because they appreciate its node-based visual interface and interaction model, with no interest in building an AI image-generation Product or adopting its business proposition. Investigate the specific characteristic the Owner wants to adopt rather than assuming the entire referenced Product is relevant. This is selective adoption and may contribute to a hybrid Product concept.
+For example, an Owner may reference an existing tool solely for its node-based visual interface and interaction model, with no interest in its application domain or business proposition. Investigate the specific characteristic the Owner wants to adopt rather than assuming the entire referenced Product is relevant. This is selective adoption and may contribute to a hybrid Product concept.
 
 Each Product Analogue has a stable record ID using the `OPA-ANA-` prefix.
 
@@ -407,7 +409,7 @@ The following CPO-01 fields require explicit Owner confirmation when a value is 
 - `risks_assumptions_and_unknowns.risks[].owner_accepted`
 - `assessment_and_recommendation.owner_decision`
 
-The Runtime may draft or recommend values for these fields. Such proposals must remain `proposed` until the Owner explicitly confirms them. A missing or not-yet-obtained decision must use the appropriate unresolved representation.
+The Runtime may draft or recommend values, using `proposed` only where the specific field permits it. Risk `owner_accepted` and the actual `owner_decision` require explicit Owner confirmation for every non-null value; keep pending recommendations outside those actual decision values and use their permitted unresolved representation until confirmed. Other Owner-reserved proposals remain `proposed` until the Owner confirms the particular decision. A confirmation does not extend to surrounding proposals or risks.
 
 The schema enforces the applicable field-level status constraints. Do not treat a Runtime recommendation as an Owner decision.
 
@@ -433,7 +435,7 @@ Use a zero-padded sequence, such as `OPA-ASM-001`. IDs must remain stable when r
 
 ## 17. Output and Validation Requirements
 
-The completed JSON instance is the canonical record. The human-readable Markdown defined by `template.md` must be rendered from that JSON rather than independently authored.
+The completed JSON instance is the canonical record. The operational Markdown defined by `template.md` must be rendered from that JSON rather than independently authored. The human-facing publication is separately authored from canonical information under §19.
 
 The JSON document must conform to `schema.json`, using:
 
@@ -494,3 +496,17 @@ Present the Owner with a concise assessment summary, recommendation, significant
 The completed assessment becomes an input to the remaining Product Definition deliverables. Its findings should be preserved and reused rather than independently recreated.
 
 **The objective is an honest, comprehensive and defensible assessment of the Product opportunity, not a justification for building something simply because the Owner initially proposed it.**
+
+## 19. Authoring the Opportunity Publication
+
+The CPO Runtime authors `opportunity.publication.md` from canonical `opportunity.json` using [publication_template.md](publication_template.md), while rendering `opportunity.md` through the unchanged [operational template](template.md). Follow the shared [three-representation contract](../guide.md#124-canonical-json-and-markdown-rendering) and [production review](../guide.md#126-production-quality-and-reconciliation).
+
+The publication answers why this Product should exist and whether pursuit is worthwhile given the Owner's actual objectives. Begin with the opportunity and motivation, explain the current experience and who benefits, examine alternatives and workarounds, then synthesize the reasons for exploration, value, sustainability, preliminary feasibility, material uncertainties and recommendation. Adapt this order for the actual readers, who need not be the Product's Users or purchasers.
+
+Use `owner_objectives`, `problem_and_opportunity` and `intended_audience` for motivation and context; `existing_landscape` for analogues, alternatives and bounded research; `opportunity_rationale` for the distinct Owner and audience value; and the sustainability, significance, resources and risk sections for consequences and qualifications. A concise comparison of approaches may communicate more than repeated record descriptions. Omit commercial sizing, pricing or adoption exposition when irrelevant, but retain material feasibility and sustainability concerns.
+
+Keep personal expression and learning, problem solving and commercial potential distinct. Do not invent market size, require monetization or convert evidence into promotion. Explain both the strongest supported case for pursuit and the most important reason for caution. Preserve research provenance, qualifications and the distinction between an estimate, assumption, assessment and verified finding.
+
+End with the basis and implications of Proceed, Reframe or Do Not Proceed and the actual Owner decision, including material dissent. An explicit `undecided` choice is different from a null unanswered decision; neither is permission to invent approval. A decision to proceed does not accept every material risk. If the Owner chooses to proceed against the CPO recommendation, explain both positions without withholding downstream work solely because the CPO disagrees.
+
+Identify material canonical source document IDs and available revisions as described in the parent guide; supporting publications cannot establish new evidence. If drafting reveals missing opportunity meaning, update discovery and the canonical assessment before propagating it downstream. Review factual and decision fidelity separately from whether an unfamiliar reader understands the opportunity and its cautions. Check the authored companion alongside the canonical and operational artifacts before the §18 handoff.
