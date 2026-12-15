@@ -1,0 +1,350 @@
+{
+  "metadata": {
+    "document_id": "KEYDESK-2",
+    "document_type": "product_vision_and_pr_faq",
+    "schema_version": "0.3.0",
+    "lifecycle_status": "completed",
+    "organization_ref": "Library cooperative",
+    "product_ref": "Key Desk",
+    "created_at": "2026-01-10T10:00:00Z",
+    "updated_at": "2026-01-12T12:00:00Z",
+    "supersedes": [],
+    "superseded_by": null,
+    "related_documents": [
+      {
+        "document_type": "product_opportunity_assessment",
+        "document_id": "KEYDESK-1"
+      }
+    ]
+  },
+  "product_identity_and_positioning": {
+    "product_name": {
+      "value": "Key Desk",
+      "source": [
+        {
+          "type": "owner_supplied_document",
+          "reference": "Fictional library lead, January 12 decision: one staffed pilot desk, paper fallback, three correct handoffs"
+        }
+      ],
+      "status": "owner_confirmed_decision"
+    },
+    "product_category": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "short_description": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "elevator_pitch": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    }
+  },
+  "product_vision": {
+    "vision_statement": {
+      "value": "Make the last acknowledged key handoff visible across library shifts.",
+      "source": [
+        {
+          "type": "owner_supplied_document",
+          "reference": "Fictional library lead, January 12 decision: one staffed pilot desk, paper fallback, three correct handoffs"
+        }
+      ],
+      "status": "owner_confirmed_decision"
+    },
+    "intended_future_state": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "long_term_aspirations": {
+      "value": [
+        "Learn whether unstaffed branches can participate."
+      ],
+      "source": [
+        {
+          "type": "owner_supplied_document",
+          "reference": "Fictional library lead, January 12 decision: one staffed pilot desk, paper fallback, three correct handoffs"
+        }
+      ],
+      "status": "owner_confirmed_decision"
+    }
+  },
+  "product_overview_and_concept": {
+    "product_overview": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "primary_purpose": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "proposed_solution": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "operating_concept": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    }
+  },
+  "intended_audience_and_use_context": {
+    "audience_group_refs": {
+      "value": [],
+      "source": [],
+      "status": "unresolved"
+    },
+    "audience_use_contexts": {
+      "value": [],
+      "source": [],
+      "status": "unresolved"
+    }
+  },
+  "problem_solution_narrative": {
+    "current_state_summary": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "proposed_state_summary": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "transformation_narrative": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    }
+  },
+  "value_proposition_and_benefits": {
+    "primary_value_proposition": {
+      "value": "The incoming volunteer knows whom to ask for the key.",
+      "source": [
+        {
+          "type": "owner_supplied_document",
+          "reference": "Fictional library lead, January 12 decision: one staffed pilot desk, paper fallback, three correct handoffs"
+        }
+      ],
+      "status": "owner_confirmed_decision"
+    },
+    "benefits": {
+      "value": [],
+      "source": [],
+      "status": "unresolved"
+    }
+  },
+  "capabilities_functionality_and_experience": {
+    "capabilities": {
+      "value": [
+        {
+          "id": "PV-CAP-001",
+          "name": {
+            "value": "Acknowledged handoff",
+            "source": [
+              {
+                "type": "runtime_analysis",
+                "reference": "Fictional CPO comparison of the paper register and desk walkthrough, January 10"
+              }
+            ],
+            "status": "assessed"
+          },
+          "description": {
+            "value": "Retain the last acknowledged holder.",
+            "source": [
+              {
+                "type": "owner_conversation",
+                "reference": "Fictional library lead, January 10 walkthrough: intended behavior at shift change"
+              }
+            ],
+            "status": "owner_stated"
+          },
+          "intended_benefit": {
+            "value": "The incoming volunteer knows whom to ask.",
+            "source": [
+              {
+                "type": "owner_conversation",
+                "reference": "Fictional library lead, January 10 walkthrough: intended behavior at shift change"
+              }
+            ],
+            "status": "owner_stated"
+          }
+        }
+      ],
+      "source": [
+        {
+          "type": "runtime_analysis",
+          "reference": "Fictional CPO comparison of the paper register and desk walkthrough, January 10"
+        }
+      ],
+      "status": "assessed"
+    },
+    "features": {
+      "value": [
+        {
+          "id": "PV-FTR-001",
+          "capability_refs": {
+            "value": [
+              "PV-CAP-001"
+            ],
+            "source": [
+              {
+                "type": "runtime_analysis",
+                "reference": "Fictional CPO comparison of the paper register and desk walkthrough, January 10"
+              }
+            ],
+            "status": "assessed"
+          },
+          "name": {
+            "value": "Confirm a key receipt",
+            "source": [
+              {
+                "type": "runtime_analysis",
+                "reference": "Fictional CPO comparison of the paper register and desk walkthrough, January 10"
+              }
+            ],
+            "status": "assessed"
+          },
+          "description": {
+            "value": "The receiving volunteer confirms taking the key.",
+            "source": [
+              {
+                "type": "owner_conversation",
+                "reference": "Fictional library lead, January 10 walkthrough: intended behavior at shift change"
+              }
+            ],
+            "status": "owner_stated"
+          },
+          "interaction_notes": {
+            "value": "An offer alone must leave the previous holder visible.",
+            "source": [
+              {
+                "type": "owner_conversation",
+                "reference": "Fictional library lead, January 10 walkthrough: intended behavior at shift change"
+              }
+            ],
+            "status": "owner_stated"
+          }
+        }
+      ],
+      "source": [
+        {
+          "type": "runtime_analysis",
+          "reference": "Fictional CPO comparison of the paper register and desk walkthrough, January 10"
+        }
+      ],
+      "status": "assessed"
+    },
+    "behaviors": {
+      "value": [
+        {
+          "id": "PV-BHV-001",
+          "feature_refs": {
+            "value": [
+              "PV-FTR-001"
+            ],
+            "source": [
+              {
+                "type": "runtime_analysis",
+                "reference": "Fictional CPO comparison of the paper register and desk walkthrough, January 10"
+              }
+            ],
+            "status": "assessed"
+          },
+          "description": {
+            "value": "Keep the previous holder until receipt.",
+            "source": [
+              {
+                "type": "owner_conversation",
+                "reference": "Fictional library lead, January 10 walkthrough: intended behavior at shift change"
+              }
+            ],
+            "status": "owner_stated"
+          },
+          "trigger_or_context": {
+            "value": "A volunteer offers the key.",
+            "source": [
+              {
+                "type": "owner_conversation",
+                "reference": "Fictional library lead, January 10 walkthrough: intended behavior at shift change"
+              }
+            ],
+            "status": "owner_stated"
+          },
+          "expected_response": {
+            "value": "Show the offer as pending.",
+            "source": [
+              {
+                "type": "owner_conversation",
+                "reference": "Fictional library lead, January 10 walkthrough: intended behavior at shift change"
+              }
+            ],
+            "status": "owner_stated"
+          },
+          "expected_outcome": {
+            "value": "Only a confirmed receipt changes the displayed holder.",
+            "source": [
+              {
+                "type": "owner_conversation",
+                "reference": "Fictional library lead, January 10 walkthrough: intended behavior at shift change"
+              }
+            ],
+            "status": "owner_stated"
+          }
+        }
+      ],
+      "source": [
+        {
+          "type": "runtime_analysis",
+          "reference": "Fictional CPO comparison of the paper register and desk walkthrough, January 10"
+        }
+      ],
+      "status": "assessed"
+    }
+  },
+  "product_principles_and_experience_philosophy": {
+    "experience_philosophy": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    }
+  },
+  "positioning_and_differentiation": {
+    "positioning_summary": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    }
+  },
+  "press_release_and_faq": {
+    "press_release_applicability": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "internal_faq": {
+      "value": [],
+      "source": [],
+      "status": "unresolved"
+    }
+  },
+  "discovery_coverage_and_detail": {
+    "discovery_pace_preference": {
+      "value": null,
+      "source": [],
+      "status": "unresolved"
+    },
+    "discovery_coverage": {
+      "value": [],
+      "source": [],
+      "status": "unresolved"
+    }
+  }
+}

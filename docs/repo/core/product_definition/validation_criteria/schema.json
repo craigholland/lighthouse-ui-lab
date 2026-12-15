@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lighthouse:core:product-definition:validation-criteria:0.2.0",
+  "$id": "urn:lighthouse:core:product-definition:validation-criteria:0.3.0",
   "title": "Lighthouse Product Definition — Validation Plan & Decision Criteria",
   "description": "Machine-readable contract for CPO-04. Defines practical validation objectives and criteria and records subsequent findings, CPO recommendations and Owner decisions. The initial plan may be complete before evaluation begins.",
-  "$comment": "Register common.schema.json under urn:lighthouse:core:product-definition:common:1.1.0 when resolving external references. Enable date-time format checking. Semantic validation must verify related-document existence, document type and identity, consistency of related-document relationships, record reference existence in the specifically related documents, unique criterion IDs, timestamp ordering, supersession references and identifier stability across revisions where prior versions are available. For each stable VC-CRT- criterion ID, Backend semantic validation must compare success_criteria.value across available document revisions, identify the first revision with a non-null outcome.value and the success criteria established immediately before that outcome, and flag success-criteria changes in that first-outcome revision or any later revision after an outcome has already been recorded, even if the current outcome is unresolved again. Each review warning must identify the criterion ID, previous and current success criteria, relevant previous/current and first-outcome revisions, and whether an outcome had already been recorded in an earlier revision. Changes before any outcome do not automatically trigger this warning. These are review warnings, not automatic document rejections; preserve historical criteria and outcomes using existing revision and supersession conventions. In the specifically related CPO-01 document, inspect risks_assumptions_and_unknowns.assumptions.value[] records: when importance.value is high and validation_needed.value is true, warn if the assumption id is absent from every CPO-04 validation_criteria.criteria.value[].related_record_refs.value collection. Identify the assumption ID, recorded importance, validation-needed value and absent criterion reference. This is a review warning, not schema rejection or a requirement for a dedicated criterion per assumption; do not duplicate assumptions.",
+  "$comment": "Register common.schema.json under urn:lighthouse:core:product-definition:common:1.2.0 when resolving external references. Enable date-time format checking. Semantic validation must verify related-document existence, document type and identity, consistency of related-document relationships, record reference existence in the specifically related documents, unique criterion IDs, timestamp ordering, supersession references and identifier stability across revisions where prior versions are available. For each stable VC-CRT- criterion ID, Backend semantic validation must compare success_criteria.value across available document revisions, identify the first revision with a non-null outcome.value and the success criteria established immediately before that outcome, and flag success-criteria changes in that first-outcome revision or any later revision after an outcome has already been recorded, even if the current outcome is unresolved again. Each review warning must identify the criterion ID, previous and current success criteria, relevant previous/current and first-outcome revisions, and whether an outcome had already been recorded in an earlier revision. Changes before any outcome do not automatically trigger this warning. These are review warnings, not automatic document rejections; preserve historical criteria and outcomes using existing revision and supersession conventions. In the specifically related CPO-01 document, inspect risks_assumptions_and_unknowns.assumptions.value[] records: when importance.value is high and validation_needed.value is true, warn if the assumption id is absent from every CPO-04 validation_criteria.criteria.value[].related_record_refs.value collection. Identify the assumption ID, recorded importance, validation-needed value and absent criterion reference. This is a review warning, not schema rejection or a requirement for a dedicated criterion per assumption; do not duplicate assumptions.",
   "type": "object",
   "properties": {
     "metadata": {
@@ -33,9 +33,10 @@
       "type": "object",
       "properties": {
         "criteria": {
+          "not": { "properties": { "status": { "const": "owner_stated" } }, "required": ["status"] },
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
             },
             {
               "type": "object",
@@ -66,14 +67,14 @@
       "type": "object",
       "properties": {
         "evaluation_summary": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Overall assessment of the available findings; distinguish uncertainty from demonstrated results."
         },
         "cpo_recommendation": {
           "$ref": "#/$defs/recommendationField"
         },
         "recommendation_rationale": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Reasoning supporting the CPO recommendation, including relevant findings and limitations."
         },
         "owner_decision": {
@@ -236,6 +237,7 @@
                               "type": "string",
                               "enum": [
                                 "verified",
+                                "owner_stated",
                                 "unverified",
                                 "assumption",
                                 "proposed",
@@ -261,6 +263,7 @@
                               "type": "string",
                               "enum": [
                                 "verified",
+                                "owner_stated",
                                 "unverified",
                                 "assumption",
                                 "proposed",
@@ -406,6 +409,7 @@
                               "type": "string",
                               "enum": [
                                 "verified",
+                                "owner_stated",
                                 "unverified",
                                 "assumption",
                                 "proposed",
@@ -431,6 +435,7 @@
                               "type": "string",
                               "enum": [
                                 "verified",
+                                "owner_stated",
                                 "unverified",
                                 "assumption",
                                 "proposed",
@@ -504,7 +509,7 @@
     "metadata": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/metadata"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/metadata"
         },
         {
           "type": "object",
@@ -515,7 +520,7 @@
             },
             "schema_version": {
               "type": "string",
-              "const": "0.2.0"
+              "const": "0.3.0"
             },
             "related_documents": {
               "type": "array",
@@ -597,7 +602,7 @@
     "ownerNarrativeField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionNarrativeField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionNarrativeField"
         },
         {
           "if": {
@@ -639,7 +644,7 @@
     "ownerSupportingObjectivesField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionStringListField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionStringListField"
         },
         {
           "type": "object",
@@ -689,7 +694,7 @@
     "relatedRecordReferenceListField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/stringListField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/stringListField"
         },
         {
           "type": "object",
@@ -709,7 +714,7 @@
     "outcomeField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
         },
         {
           "type": "object",
@@ -778,7 +783,7 @@
     "recommendationField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/fieldEnvelope"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/fieldEnvelope"
         },
         {
           "type": "object",
@@ -845,7 +850,7 @@
     "ownerDecisionField": {
       "allOf": [
         {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/ownerDecisionEnumField"
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/ownerDecisionEnumField"
         },
         {
           "type": "object",
@@ -916,7 +921,7 @@
         "id": {
           "allOf": [
             {
-              "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/recordId"
+              "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/recordId"
             },
             {
               "type": "string",
@@ -926,11 +931,11 @@
           "description": "Stable criterion identifier; do not reuse retired identifiers."
         },
         "objective": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "The specific question or objective to evaluate, grounded in the established Product Definition."
         },
         "evaluation_method": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "A proportionate practical method for obtaining evidence, including timing, context or participants when useful. May be performed before, during or after development."
         },
         "success_criteria": {
@@ -944,7 +949,8 @@
           "$ref": "#/$defs/outcomeField"
         },
         "findings": {
-          "$ref": "urn:lighthouse:core:product-definition:common:1.1.0#/$defs/narrativeField",
+          "not": { "properties": { "status": { "const": "owner_stated" } }, "required": ["status"] },
+          "$ref": "urn:lighthouse:core:product-definition:common:1.2.0#/$defs/narrativeField",
           "description": "Brief account of what was learned, including relevant observations, evidence and limitations. Cite supporting evidence in Source references. Null with unresolved status before findings are available."
         }
       },
