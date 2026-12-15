@@ -446,7 +446,7 @@ def decisions(pkg):
 
 def review(pkg, previous=None, expand=False):
     old = decisions(previous) if previous else {}
-    result = {k: {} for k in ("due", "changed", "pending_by_design", "confirmed")}
+    result = {k: {} for k in ("due", "changed", "open", "confirmed")}
     current = decisions(pkg)
     for path, item in current.items():
         name, field = item["document"], item["field"]
@@ -458,15 +458,15 @@ def review(pkg, previous=None, expand=False):
         elif (path.startswith("validation_criteria.evaluation_and_next_steps.") and
               not pkg.field(name, "evaluation_and_next_steps", "cpo_recommendation").get("value")
               and not any(val(r, "outcome") is not None for r in pkg.records(name, "VC-CRT"))):
-            group = "pending_by_design"
+            group = "open"
         elif ("risk" in item or field["status"] == "proposed" or stage == "ready_for_owner_review"
               or path.endswith((".primary_objective", ".scope_decision", ".success_criteria", ".owner_decision"))):
             group = "due"
         else:
-            group = "pending_by_design"
-        if group == "pending_by_design" and not expand:
+            group = "open"
+        if group == "open" and not expand:
             result[group][path] = ("Awaiting evaluation" if path.startswith("validation_criteria.evaluation_and_next_steps.")
-                                   else "Open for later discovery")
+                                   else "Not yet decided.")
         else:
             result[group][path] = item
     if previous:
@@ -520,7 +520,7 @@ def operational(pkg, name):
     return "\n".join(lines) + "\n"
 
 
-def block(pkg, name, kind, additional=()):
+def block(pkg, name, kind, additional=(), *, legacy_scope=False):
     if kind == "revision":
         links = pkg.docs[name]["metadata"].get("related_documents", [])
         needed = {name, *additional, *(n for n, typ in TYPES.items() if any(l["document_type"] == typ for l in links))}
@@ -554,7 +554,13 @@ def block(pkg, name, kind, additional=()):
 
     if kind == "scope" and name == "mvp_scope":
         rows = pkg.records(name, "MS-SCP")
-        lines = [f"- {r['id']} · {val(r, 'source_feature_ref')} · {describe(r['disposition'])}" for r in rows]
+        feature_names = {} if legacy_scope else {r["id"]: val(r, "name") for r in pkg.records("product_vision", "PV-FTR")}
+        lines = []
+        for row in rows:
+            reference = val(row, "source_feature_ref")
+            feature_name = feature_names.get(reference)
+            feature = f"{feature_name} ({reference})" if feature_name else reference
+            lines.append(f"- {row['id']} · {feature} · {describe(row['disposition'])}")
         if not lines:
             lines.append("No features shortlisted.")
     elif kind == "decisions":
@@ -602,11 +608,16 @@ def publication(pkg, name, source, refresh=False):
             if open_block is None:
                 raise ValueError(f"{name}: unexpected /pd")
             expected = "\n" + block(pkg, name, open_block, additional) + "\n"
+            accepted = [expected]
+            if open_block == "scope":
+                accepted.append("\n" + block(pkg, name, open_block, additional, legacy_scope=True) + "\n")
             if source[last:].startswith("\r\n"):
                 expected = expected.replace("\n", "\r\n")
-            if not refresh and source[last:m.start()] != expected:
+                accepted = [text.replace("\n", "\r\n") for text in accepted]
+            actual = source[last:m.start()]
+            if not refresh and actual not in accepted:
                 raise ValueError(f"{name}: stale {open_block} block; reconcile the publication with its sources")
-            pieces.extend([expected, m[0]])
+            pieces.extend([expected if refresh else actual, m[0]])
             counts[open_block] += 1
             open_block, last = None, m.end()
     if open_block or required.difference(counts):
