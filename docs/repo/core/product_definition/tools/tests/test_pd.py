@@ -57,6 +57,11 @@ class ProductDefinitionTests(unittest.TestCase):
     def snapshot(self, name):
         return shutil.copytree(self.folder, self.root / name)
 
+    def render_publications(self):
+        for name in pd.TYPES:
+            path = self.folder / f"{name}.publication.md"
+            self.call("render", name, "--publication", path, "--output", path)
+
     def test_complete_eight_file_package_and_all_operational_views(self):
         self.assertEqual(8, len(list(self.folder.iterdir())))
         self.assertIn("0 errors", self.call("validate"))
@@ -170,6 +175,102 @@ class ProductDefinitionTests(unittest.TestCase):
         self.assertNotIn("pending_by_design", result)
         self.assertEqual("Not yet decided.", result["open"]["product_vision.product_identity_and_positioning.product_name"])
         self.assertEqual("Awaiting evaluation", result["open"]["validation_criteria.evaluation_and_next_steps.owner_decision"])
+
+    def test_plain_approval_renders_without_approval_conditions(self):
+        self.change(M, "scope_review_and_owner_approval.scope_decision.value", "approved")
+        doc = self.json(M)
+        doc["scope_review_and_owner_approval"].pop("approval_conditions")
+        self.save(M, doc)
+        rendered = self.call("render", M, "--block", "decisions")
+        self.assertIn("- Scope decision · approved (confirmed by Owner) [1]", rendered)
+        self.assertNotIn("Approval conditions", rendered)
+        path = self.folder / "mvp_scope.publication.md"
+        self.render_publications()
+        self.assertNotIn("Approval conditions", path.read_text(encoding="utf-8"))
+        self.assertIn("0 errors", self.call("validate"))
+
+    def test_conditional_approval_preserves_conditions_and_citations(self):
+        expected = "- Approval conditions · Keep the paper register available throughout the pilot. (confirmed by Owner) [1]"
+        self.assertIn(expected, self.call("render", M, "--block", "decisions"))
+        path = self.folder / "mvp_scope.publication.md"
+        original = path.read_bytes()
+        self.call("render", M, "--publication", path, "--output", path)
+        self.assertEqual(original, path.read_bytes())
+
+    def test_legacy_approval_conditions_validate_without_rewriting(self):
+        self.change(M, "scope_review_and_owner_approval.scope_decision.value", "approved")
+        doc = self.json(M)
+        doc["scope_review_and_owner_approval"].pop("approval_conditions")
+        self.save(M, doc)
+        path = self.folder / "mvp_scope.publication.md"
+        self.render_publications()
+        text = path.read_text(encoding="utf-8").replace(
+            "- Scope decision · approved (confirmed by Owner) [1]",
+            "- Scope decision · approved (confirmed by Owner) [1]\n- Approval conditions · Open (unresolved)")
+        for newline in ("\n", "\r\n"):
+            with self.subTest(newline=repr(newline)):
+                original = text.replace("\n", newline).encode()
+                path.write_bytes(original)
+                self.assertIn("0 errors", self.call("validate"))
+                self.assertEqual(original, path.read_bytes())
+
+    def test_decision_formats_reject_changed_decisions_conditions_risks_and_citations(self):
+        path = self.folder / "mvp_scope.publication.md"
+        for conditional in (False, True):
+            self.change(M, "scope_review_and_owner_approval.scope_decision.value",
+                        "approved_with_conditions" if conditional else "approved")
+            self.call("render", M, "--publication", path, "--output", path)
+            text = path.read_text(encoding="utf-8")
+            formats = [text]
+            if not conditional:
+                conditions = "- Approval conditions · Keep the paper register available throughout the pilot. (confirmed by Owner) [1]"
+                formats.append(text.replace("- Scope decision · approved (confirmed by Owner) [1]",
+                                            "- Scope decision · approved (confirmed by Owner) [1]\n" + conditions))
+            for format_index, source in enumerate(formats):
+                start, end = source.index("<!-- pd:decisions -->"), source.index("<!-- /pd -->")
+                for old, new in ((" · approved", " · rejected"), ("[1]", "[99]"),
+                                 ("paper register", "electronic register")):
+                    if old not in source[start:end]:
+                        continue
+                    with self.subTest(conditional=conditional, format=format_index, changed=old):
+                        path.write_text(source[:start] + source[start:end].replace(old, new, 1) + source[end:], encoding="utf-8")
+                        self.assertIn("stale decisions block", self.call("validate", code=1))
+        risk_path = self.folder / "opportunity.publication.md"
+        original = risk_path.read_text(encoding="utf-8")
+        risk_path.write_text(original.replace("Accepted (confirmed by Owner)", "Declined (confirmed by Owner)"), encoding="utf-8")
+        self.assertIn("opportunity: stale decisions block", self.call("validate", code=1))
+
+    def test_completed_documents_warn_for_reserved_proposals_only(self):
+        fields = {O: "owner_objectives.primary_objective", V: "product_identity_and_positioning.product_name",
+                  M: "mvp_objectives.primary_objective", C: "validation_objectives.supporting_objectives"}
+        for name, field in fields.items():
+            with self.subTest(document=name):
+                original = self.json(name)
+                self.addCleanup(self.save, name, original)
+                if name == C:
+                    self.change(name, field, {**pd.at(original, "validation_objectives.primary_objective"),
+                                              "value": ["Preserve an attributable observation for each handoff."]})
+                self.change(name, "metadata.lifecycle_status", "completed")
+                self.change(name, field + ".status", "proposed")
+                msg = self.checked()
+                self.assertIn(f"WARNING  {name}: completed with Owner proposals not yet put to the Owner: {field}", msg)
+                self.change(name, "metadata.lifecycle_status", "ready_for_owner_review")
+                self.assertNotIn(f"WARNING  {name}: completed with Owner proposals", self.checked())
+                self.save(name, original)
+        self.change(M, "metadata.lifecycle_status", "completed")
+        self.change(M, "mvp_objectives.vision_alignment", self.json(M)["mvp_objectives"]["primary_objective"])
+        self.change(M, "mvp_objectives.vision_alignment.status", "proposed")
+        self.assertNotIn("completed with Owner proposals", self.checked())
+
+    def test_completed_document_can_leave_reserved_decisions_unresolved(self):
+        self.change(M, "metadata.lifecycle_status", "completed")
+        self.change(M, "mvp_objectives.primary_objective.status", "proposed")
+        self.change(M, "mvp_identity_and_context.release_intent.status", "proposed")
+        warning = "WARNING  mvp_scope: completed with Owner proposals not yet put to the Owner: "
+        self.assertIn(warning + "mvp_identity_and_context.release_intent, mvp_objectives.primary_objective", self.checked())
+        self.change(M, "mvp_objectives.primary_objective", OPEN)
+        self.change(M, "mvp_identity_and_context.release_intent", OPEN)
+        self.assertNotIn("completed with Owner proposals", self.checked())
 
     def test_empty_publication_and_unedited_blueprint_need_authored_prose(self):
         path = self.folder / "opportunity.publication.md"

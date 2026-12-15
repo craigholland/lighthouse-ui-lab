@@ -214,12 +214,17 @@ def record_lookup(pkg, rid):
 
 def semantics(pkg, note):
     doc_ids = {d["metadata"]["document_id"]: n for n, d in pkg.docs.items()}
+    owner_decisions = decisions(pkg)
     if len(doc_ids) != len(pkg.docs):
         note("error", "document_id must identify exactly one document")
     for rid in pkg.duplicates:
         note("error", f"duplicate record ID {rid}")
     for name, doc in pkg.docs.items():
         meta = doc["metadata"]
+        proposals = [path.removeprefix(name + ".") for path, item in owner_decisions.items()
+                     if item["document"] == name and item["field"]["status"] == "proposed"]
+        if meta["lifecycle_status"] == "completed" and proposals:
+            note("warning", f"{name}: completed with Owner proposals not yet put to the Owner: {', '.join(proposals)}")
         if instant(meta["updated_at"]) < instant(meta["created_at"]):
             note("error", f"{name}: updated_at precedes created_at")
         known_types = set()
@@ -520,7 +525,7 @@ def operational(pkg, name):
     return "\n".join(lines) + "\n"
 
 
-def block(pkg, name, kind, additional=(), *, legacy_scope=False):
+def block(pkg, name, kind, additional=(), *, legacy_scope=False, legacy_conditions=False):
     if kind == "revision":
         links = pkg.docs[name]["metadata"].get("related_documents", [])
         needed = {name, *additional, *(n for n, typ in TYPES.items() if any(l["document_type"] == typ for l in links))}
@@ -570,7 +575,7 @@ def block(pkg, name, kind, additional=(), *, legacy_scope=False):
                  "validation_criteria": ("evaluation_and_next_steps", "owner_decision", "Next decision")}
         section, field, label = focus[name]
         lines = [f"- {label} · {describe(pkg.field(name, section, field))}"]
-        if name == "mvp_scope":
+        if name == "mvp_scope" and (legacy_conditions or pkg.field(name, section, field).get("value") == "approved_with_conditions"):
             lines.append("- Approval conditions · " + describe(pkg.field(name, section, "approval_conditions")))
         for row in pkg.records(name, "OPA-RSK"):
             exposure = describe(row["risk_description"])
@@ -611,6 +616,8 @@ def publication(pkg, name, source, refresh=False):
             accepted = [expected]
             if open_block == "scope":
                 accepted.append("\n" + block(pkg, name, open_block, additional, legacy_scope=True) + "\n")
+            elif open_block == "decisions" and name == "mvp_scope":
+                accepted.append("\n" + block(pkg, name, open_block, additional, legacy_conditions=True) + "\n")
             if source[last:].startswith("\r\n"):
                 expected = expected.replace("\n", "\r\n")
                 accepted = [text.replace("\n", "\r\n") for text in accepted]
