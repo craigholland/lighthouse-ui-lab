@@ -16,7 +16,7 @@ MS-SCP-001 selects the whole receipt feature (PV-FTR-001). Keeping the paper reg
 ## Feature shortlist
 
 <!-- pd:scope -->
-- MS-SCP-001 · PV-FTR-001 · included (confirmed by Owner) [1]
+- MS-SCP-001 · Confirm a key receipt (PV-FTR-001) · included (confirmed by Owner) [1]
 
 [1] Fictional library lead, January 12 decision: one staffed pilot desk, paper fallback, three correct handoffs
 <!-- /pd -->

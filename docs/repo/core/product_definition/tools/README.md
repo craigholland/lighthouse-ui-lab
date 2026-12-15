@@ -24,7 +24,7 @@ Errors indicate a broken contract, identity, reference or rendered value. Warnin
 
 Use `show ID` for the record, relevant references and Product context, or `show document.section.field` for one field. Paths can address a record through its stable ID or its literal JSON position, for example `opportunity.risks_assumptions_and_unknowns.risks.value.0.owner_accepted`. Either risk-decision route returns the value, scope, standing, source and potential response together. A response to investigate can coexist with unresolved acceptance.
 
-`show --decisions` groups choices due, pending by design and changed since a supplied review. It summarizes confirmed decisions and shows risk decisions individually. Add `--expand` for confirmed field details. Each named proposal or risk has its own authority. Cite the specific ID or path when obtaining a decision. Validation Plan completion can precede a later evaluation and direction decision.
+`show --decisions` groups choices that are due, open and changed since a supplied review. Open items aren’t required at the current stage. The tool can’t tell whether one was discussed, so the handoff says so. It summarizes confirmed decisions and shows risk decisions individually. Add `--expand` for confirmed field details. Each named proposal or risk has its own authority. Cite the specific ID or path when obtaining a decision. Validation Plan completion can precede a later evaluation and direction decision.
 
 ## Render what the reader needs
 

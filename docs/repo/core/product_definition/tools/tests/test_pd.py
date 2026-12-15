@@ -122,10 +122,54 @@ class ProductDefinitionTests(unittest.TestCase):
         key = "mvp_scope.mvp_identity_and_context.mvp_name"
         self.assertIn(key, result["due"])
         self.assertIn(key, result["changed"])
-        self.assertIn("validation_criteria.evaluation_and_next_steps.owner_decision", result["pending_by_design"])
+        self.assertIn("validation_criteria.evaluation_and_next_steps.owner_decision", result["open"])
         self.assertIn("OPA-RSK-001.owner_accepted", result["confirmed"]["risks"])
         full = json.loads(self.call("show", "--decisions", "--expand"))
         self.assertIn("VC-CRT-001.success_criteria", full["confirmed"])
+
+    def test_scope_block_names_and_missing_vision_fallbacks(self):
+        named = "- MS-SCP-001 · Confirm a key receipt (PV-FTR-001) · included (confirmed by Owner) [1]"
+        legacy = "- MS-SCP-001 · PV-FTR-001 · included (confirmed by Owner) [1]"
+        rendered = self.call("render", M, "--block", "scope")
+        self.assertIn(named, rendered)
+        original = self.json(V)
+        self.change(V, "capabilities_functionality_and_experience.features.value", [])
+        self.assertEqual(rendered.replace(named, legacy), self.call("render", M, "--block", "scope"))
+        self.save(V, original)
+        (self.folder / "product_vision.json").unlink()
+        self.assertEqual(rendered.replace(named, legacy), self.call("render", M, "--block", "scope"))
+
+    def test_previous_scope_format_validates_without_rewriting(self):
+        path = self.folder / "mvp_scope.publication.md"
+        self.call("render", M, "--publication", path, "--output", path)
+        text = path.read_text(encoding="utf-8").replace("Confirm a key receipt (PV-FTR-001)", "PV-FTR-001")
+        for newline in ("\n", "\r\n"):
+            with self.subTest(newline=repr(newline)):
+                original = text.replace("\n", newline).encode()
+                path.write_bytes(original)
+                self.assertIn("0 errors", self.call("validate"))
+                self.assertEqual(original, path.read_bytes())
+
+    def test_scope_formats_reject_changed_disposition_reference_and_citation(self):
+        path = self.folder / "mvp_scope.publication.md"
+        self.call("render", M, "--publication", path, "--output", path)
+        original = path.read_text(encoding="utf-8")
+        for old_format in (False, True):
+            text = original.replace("Confirm a key receipt (PV-FTR-001)", "PV-FTR-001") if old_format else original
+            start = text.index("<!-- pd:scope -->")
+            end = text.index("<!-- /pd -->", start)
+            scope = text[start:end]
+            for old, new in ((" · included ", " · deferred "), ("PV-FTR-001", "PV-FTR-999"), ("[1]", "[99]")):
+                with self.subTest(old_format=old_format, changed=old):
+                    path.write_text(text[:start] + scope.replace(old, new, 1) + text[end:], encoding="utf-8")
+                    self.assertIn("stale scope block", self.call("validate", code=1))
+
+    def test_open_review_labels_do_not_imply_deliberate_deferral(self):
+        self.change(V, "product_identity_and_positioning.product_name", OPEN)
+        result = json.loads(self.call("show", "--decisions"))
+        self.assertNotIn("pending_by_design", result)
+        self.assertEqual("Not yet decided.", result["open"]["product_vision.product_identity_and_positioning.product_name"])
+        self.assertEqual("Awaiting evaluation", result["open"]["validation_criteria.evaluation_and_next_steps.owner_decision"])
 
     def test_empty_publication_and_unedited_blueprint_need_authored_prose(self):
         path = self.folder / "opportunity.publication.md"
