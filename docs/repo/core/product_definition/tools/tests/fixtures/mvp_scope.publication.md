@@ -1,15 +1,23 @@
-# Key Desk’s staffed-desk pilot
+# Key Desk’s one-desk pilot
 
-Key Desk’s first release will be an approved internal pilot at one staffed desk, with paper available throughout. Volunteers will offer the key and confirm receipt.
+Key Desk’s first release will be an internal pilot at one staffed library desk. The Owner has approved it on one condition: the paper register stays available throughout. A staffed desk is the right place to start, because volunteers can use the paper register during an outage.
 
-Delivery will preserve the previous holder until receipt changes it. This complete feature will define the pilot; unlisted Vision features, including unstaffed use, will be outside it.
+## What the pilot will let volunteers do
 
-Expansion will need a later decision and an observed unstaffed exchange.
+A volunteer handing over the shared key will offer it in Key Desk, and the handoff will show as pending. The previous holder stays on screen until the volunteer taking the key confirms they have it, and at that moment the display changes to the new holder. That short sequence (offer, pending, confirmed receipt) is the whole pilot, and it is enough to settle an ambiguous handoff.
+
+## When it’s done
+
+The pilot will be complete when the display behaves exactly that way: a pending offer leaves the original holder visible, and a confirmed receipt shows the recipient as the holder.
+
+## What it leaves out
+
+The pilot is deliberately small. Everything else in the vision, including use at an unstaffed desk, is outside this release and would need its own decision.
 
 ## Recorded decision
 
 <!-- pd:decisions -->
-- Scope decision · approved with conditions (confirmed by Owner)
+- Scope decision · Approved with conditions (confirmed by Owner)
 - Approval conditions · Keep the paper register available throughout the pilot. (confirmed by Owner)
 
 <details><summary>Records and sources</summary>
@@ -24,7 +32,7 @@ Expansion will need a later decision and an observed unstaffed exchange.
 ## Feature shortlist
 
 <!-- pd:scope -->
-- Confirm a key receipt · included (confirmed by Owner)
+- Confirm a key receipt · Included (confirmed by Owner)
 
 <details><summary>Records and sources</summary>
 
@@ -36,11 +44,11 @@ Expansion will need a later decision and an observed unstaffed exchange.
 </details>
 <!-- /pd -->
 
-## Source revisions
+## Records
 
 <!-- pd:revision -->
 Based on: Opportunity (updated 2026-01-12) · Product Vision (updated 2026-01-12) · MVP Scope (updated 2026-01-12)
 <!-- opportunity.json · KEYDESK-1 · 2026-01-12T12:00:00Z · sha256:7aa8554e1be63f7526caeee0ad789e3f6b863783ffcb87b7f4da084360de2cf2 -->
-<!-- product_vision.json · KEYDESK-2 · 2026-01-12T12:00:00Z · sha256:4db7f688699ef64a350d33a57cf09997408f0aa58b73a6f916072e45a051501b -->
+<!-- product_vision.json · KEYDESK-2 · 2026-01-12T12:00:00Z · sha256:2c22d631d0d08fd11b8e671e477bc89b8654bd392a1afbb8639a188e7ea88f97 -->
 <!-- mvp_scope.json · KEYDESK-3 · 2026-01-12T12:00:00Z · sha256:9d2bb1207fcaefbe31224fe720c5f91d64410bbc93178d03a7a2921c0bebb512 -->
 <!-- /pd -->

@@ -1,15 +1,29 @@
 # Why invest in Key Desk?
 
-Key Desk will help volunteers find the key without calling the previous shift. A receipt may settle what the paper register leaves uncertain. The CPO recommends the one-desk pilot, and the Owner has approved it.
+The recommendation is to proceed with a one-desk pilot, and the Owner has approved it. The reason is simple: a volunteer starting a shift should be able to find the shared key without calling the previous shift, and today that isn’t always possible.
 
-An outage could hide the holder. Acceptance covers one staffed desk with paper available; the pilot will test the receipt alongside that fallback.
+## The problem
 
-Wider costs and unstaffed use need investigation; the pilot must still show whether receipts save calls.
+The staffed desk keeps a paper key register, and it works, even during outages. What it can’t always answer is the question an incoming volunteer actually has: who has the key right now? When the register leaves that unclear, a volunteer may have to call whoever worked the previous shift.
+
+## Why Key Desk
+
+Key Desk will record each handoff in two steps, an offer and a confirmed receipt, and show the last confirmed holder, so the incoming volunteer knows whom to ask. The paper register stays at the desk as a fallback when the display can’t be trusted.
+
+## What could go wrong
+
+The main risk is an outage that hides the holder. The Owner has accepted that risk for one staffed pilot desk, and only while the paper register is available as the fallback.
+
+The pilot also rests on an assumption that still has to be tested: that volunteers will be able to name the holder without calling. The validation plan is built to check exactly that.
+
+## The next question
+
+If the pilot works, the next decision is whether Key Desk can serve an unstaffed branch. Expanding there would remove the staffed fallback, so the branch coordinator will need to observe an unstaffed handoff before anyone decides.
 
 ## Recorded decision
 
 <!-- pd:decisions -->
-- Investment decision · proceed (confirmed by Owner)
+- Investment decision · Proceed (confirmed by Owner)
 - An outage could hide the holder. (CPO assessment)
   - Owner decision · Accepted (confirmed by Owner) · Scope · One staffed pilot desk, only while the paper register is available. (confirmed by Owner)
   - Response · Keep the paper register at the desk. (CPO assessment)
@@ -26,7 +40,7 @@ Wider costs and unstaffed use need investigation; the pilot must still show whet
 </details>
 <!-- /pd -->
 
-## Source revisions
+## Records
 
 <!-- pd:revision -->
 Based on: Opportunity (updated 2026-01-12)

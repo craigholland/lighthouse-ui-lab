@@ -531,7 +531,7 @@ def operational(pkg, name):
     return "\n".join(lines) + "\n"
 
 
-PRIOR_LAYOUTS = ("conditional_conditions", "named_scope", "id_only_scope")
+PRIOR_LAYOUTS = ("people_v1", "conditional_conditions", "named_scope", "id_only_scope")
 
 
 def previous_block(pkg, name, kind, additional, layout):
@@ -617,9 +617,9 @@ def source_text(source):
 
 
 def block(pkg, name, kind, additional=(), *, layout="people"):
-    if layout in PRIOR_LAYOUTS:
+    if layout in PRIOR_LAYOUTS and layout != "people_v1":
         return previous_block(pkg, name, kind, additional, layout)
-    if layout != "people":
+    if layout not in ("people", "people_v1"):
         raise ValueError(f"unknown publication layout {layout}")
     if kind == "revision":
         links = pkg.docs[name]["metadata"].get("related_documents", [])
@@ -647,7 +647,12 @@ def block(pkg, name, kind, additional=(), *, layout="people"):
         elif isinstance(value, list):
             label = ", ".join(map(str, value)) or "None recorded"
         else:
-            label = str(value).replace("_", " ")
+            label = str(value)
+            if layout == "people_v1":
+                label = label.replace("_", " ")
+            elif path.endswith((".owner_decision", ".scope_decision", ".disposition")):
+                label = label.replace("_", " ")
+                label = label[:1].upper() + label[1:]
         standing = {CONFIRMED: "confirmed by Owner", "owner_stated": "stated by Owner",
                     "assessed": "CPO assessment", "proposed": "proposed for Owner"}.get(status)
         return label + (f" ({standing})" if standing else "")

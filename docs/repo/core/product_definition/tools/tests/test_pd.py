@@ -143,16 +143,16 @@ class ProductDefinitionTests(unittest.TestCase):
     def test_scope_block_names_and_missing_vision_fallbacks(self):
         rendered = self.call("render", M, "--block", "scope")
         visible, trace = rendered.split("<details>", 1)
-        self.assertEqual("- Confirm a key receipt · included (confirmed by Owner)", visible.strip())
+        self.assertEqual("- Confirm a key receipt · Included (confirmed by Owner)", visible.strip())
         self.assertIn("MS-SCP-001", trace)
         self.assertIn("PV-FTR-001", trace)
         original = self.json(V)
         self.change(V, "capabilities_functionality_and_experience.features.value", [])
-        self.assertIn("- Feature name not supplied · included", self.call("render", M, "--block", "scope"))
+        self.assertIn("- Feature name not supplied · Included", self.call("render", M, "--block", "scope"))
         self.save(V, original)
         (self.folder / "product_vision.json").unlink()
         fallback = self.call("render", M, "--block", "scope")
-        self.assertIn("- Feature name not supplied · included", fallback)
+        self.assertIn("- Feature name not supplied · Included", fallback)
         self.assertIn("PV-FTR-001", fallback.split("<details>")[1])
 
     def test_previous_scope_format_validates_without_rewriting(self):
@@ -160,8 +160,11 @@ class ProductDefinitionTests(unittest.TestCase):
         for layout in pd.PRIOR_LAYOUTS:
             self.render_publications(layout)
             text = path.read_text(encoding="utf-8")
-            feature = "PV-FTR-001" if layout == "id_only_scope" else "Confirm a key receipt (PV-FTR-001)"
-            self.assertIn(f"- MS-SCP-001 · {feature} · included (confirmed by Owner) [1]", text)
+            if layout == "people_v1":
+                self.assertIn("- Confirm a key receipt · included (confirmed by Owner)", text)
+            else:
+                feature = "PV-FTR-001" if layout == "id_only_scope" else "Confirm a key receipt (PV-FTR-001)"
+                self.assertIn(f"- MS-SCP-001 · {feature} · included (confirmed by Owner) [1]", text)
             for newline in ("\n", "\r\n"):
                 with self.subTest(layout=layout, newline=repr(newline)):
                     original = text.replace("\n", newline).encode()
@@ -177,8 +180,9 @@ class ProductDefinitionTests(unittest.TestCase):
             start = text.index("<!-- pd:scope -->")
             end = text.index("<!-- /pd -->", start)
             scope = text[start:end]
-            source = "Fictional library lead" if layout == "people" else "[1]"
-            for old, new in ((" · included ", " · deferred "), ("PV-FTR-001", "PV-FTR-999"), (source, "Changed source")):
+            source = "Fictional library lead" if layout in ("people", "people_v1") else "[1]"
+            disposition = " · Included " if layout == "people" else " · included "
+            for old, new in ((disposition, " · Deferred "), ("PV-FTR-001", "PV-FTR-999"), (source, "Changed source")):
                 with self.subTest(layout=layout, changed=old):
                     self.assertIn(old, scope)
                     path.write_text(text[:start] + scope.replace(old, new, 1) + text[end:], encoding="utf-8")
@@ -197,7 +201,7 @@ class ProductDefinitionTests(unittest.TestCase):
         doc["scope_review_and_owner_approval"].pop("approval_conditions")
         self.save(M, doc)
         rendered = self.call("render", M, "--block", "decisions")
-        self.assertIn("- Scope decision · approved (confirmed by Owner)", rendered)
+        self.assertIn("- Scope decision · Approved (confirmed by Owner)", rendered)
         self.assertNotIn("Approval conditions", rendered)
         path = self.folder / "mvp_scope.publication.md"
         self.render_publications()
@@ -212,6 +216,27 @@ class ProductDefinitionTests(unittest.TestCase):
         self.call("render", M, "--publication", path, "--output", path)
         self.assertEqual(original, path.read_bytes())
 
+    def test_enum_labels_capitalize_only_the_first_letter_and_preserve_free_text(self):
+        self.assertIn("- Investment decision · Proceed (confirmed by Owner)", self.call("render", O, "--block", "decisions"))
+        self.assertIn("- Scope decision · Approved with conditions (confirmed by Owner)", self.call("render", M, "--block", "decisions"))
+        self.assertIn("- Confirm a key receipt · Included (confirmed by Owner)", self.call("render", M, "--block", "scope"))
+        prose = "keep the API_key visible and preserve its mixed CASE."
+        self.change(V, "product_vision.vision_statement.value", prose)
+        self.assertIn("- Product direction · " + prose + " (confirmed by Owner)", self.call("render", V, "--block", "decisions"))
+
+    def test_pr9_layout_validates_without_rewriting_and_rejects_changed_decisions(self):
+        self.render_publications("people_v1")
+        paths = [self.folder / f"{name}.publication.md" for name in pd.TYPES]
+        originals = {path: path.read_bytes() for path in paths}
+        self.assertIn("- Investment decision · proceed (confirmed by Owner)", originals[paths[0]].decode())
+        self.assertIn("- Scope decision · approved with conditions (confirmed by Owner)", originals[paths[2]].decode())
+        self.assertIn("0 errors", self.call("validate"))
+        self.assertEqual(originals, {path: path.read_bytes() for path in paths})
+        path = self.folder / "mvp_scope.publication.md"
+        source = path.read_text(encoding="utf-8")
+        path.write_text(source.replace("Scope decision · approved with conditions", "Scope decision · rejected", 1), encoding="utf-8")
+        self.assertIn("mvp_scope: stale decisions block", self.call("validate", code=1))
+
     def test_legacy_approval_conditions_validate_without_rewriting(self):
         self.change(M, "scope_review_and_owner_approval.scope_decision.value", "approved")
         doc = self.json(M)
@@ -221,7 +246,7 @@ class ProductDefinitionTests(unittest.TestCase):
         for layout in pd.PRIOR_LAYOUTS:
             self.render_publications(layout)
             text = path.read_text(encoding="utf-8")
-            self.assertEqual(layout != "conditional_conditions", "- Approval conditions · Open (unresolved)" in text)
+            self.assertEqual(layout not in ("conditional_conditions", "people_v1"), "- Approval conditions · Open (unresolved)" in text)
             for newline in ("\n", "\r\n"):
                 with self.subTest(layout=layout, newline=repr(newline)):
                     original = text.replace("\n", newline).encode()
@@ -235,7 +260,8 @@ class ProductDefinitionTests(unittest.TestCase):
                         "approved_with_conditions" if conditional else "approved")
             for layout in ("people", *pd.PRIOR_LAYOUTS):
                 self.render_publications(layout)
-                for name, changes in ((M, [(" · approved", " · rejected"), ("Fictional library lead", "Changed source")]),
+                decision = " · Approved" if layout == "people" else " · approved"
+                for name, changes in ((M, [(decision, " · Rejected"), ("Fictional library lead", "Changed source")]),
                                       (O, [("Accepted (confirmed by Owner)", "Declined (confirmed by Owner)"),
                                            ("Keep the paper register", "Remove the paper register")])):
                     path = self.folder / f"{name}.publication.md"

@@ -9,7 +9,7 @@ Replace this guidance and title with the reader’s actual decision and explanat
 <!-- pd:decisions -->
 <!-- /pd -->
 
-## Source revisions
+## Records
 
 <!-- pd:revision -->
 <!-- /pd -->
