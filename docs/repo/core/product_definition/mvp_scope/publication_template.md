@@ -14,7 +14,7 @@ Replace this guidance and title with the reader’s actual decision and explanat
 <!-- pd:scope -->
 <!-- /pd -->
 
-## Source revisions
+## Records
 
 <!-- pd:revision -->
 <!-- /pd -->
