@@ -3,6 +3,7 @@ import contextlib
 import copy
 import io
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -57,10 +58,17 @@ class ProductDefinitionTests(unittest.TestCase):
     def snapshot(self, name):
         return shutil.copytree(self.folder, self.root / name)
 
-    def render_publications(self):
+    def render_publications(self, layout="people"):
         for name in pd.TYPES:
             path = self.folder / f"{name}.publication.md"
-            self.call("render", name, "--publication", path, "--output", path)
+            if layout == "people":
+                self.call("render", name, "--publication", path, "--output", path)
+            else:
+                pkg = pd.Package(self.folder)
+                source = re.sub(r"(<!-- pd:(\w+)((?: [a-z_]+)*) -->)\n.*?(<!-- /pd -->)",
+                                lambda m: m[1] + "\n" + pd.block(pkg, name, m[2], m[3].split(), layout=layout) + "\n" + m[4],
+                                path.read_text(encoding="utf-8"), flags=re.S)
+                path.write_text(source, encoding="utf-8", newline="\n")
 
     def test_complete_eight_file_package_and_all_operational_views(self):
         self.assertEqual(8, len(list(self.folder.iterdir())))
@@ -133,39 +141,46 @@ class ProductDefinitionTests(unittest.TestCase):
         self.assertIn("VC-CRT-001.success_criteria", full["confirmed"])
 
     def test_scope_block_names_and_missing_vision_fallbacks(self):
-        named = "- MS-SCP-001 · Confirm a key receipt (PV-FTR-001) · included (confirmed by Owner) [1]"
-        legacy = "- MS-SCP-001 · PV-FTR-001 · included (confirmed by Owner) [1]"
         rendered = self.call("render", M, "--block", "scope")
-        self.assertIn(named, rendered)
+        visible, trace = rendered.split("<details>", 1)
+        self.assertEqual("- Confirm a key receipt · included (confirmed by Owner)", visible.strip())
+        self.assertIn("MS-SCP-001", trace)
+        self.assertIn("PV-FTR-001", trace)
         original = self.json(V)
         self.change(V, "capabilities_functionality_and_experience.features.value", [])
-        self.assertEqual(rendered.replace(named, legacy), self.call("render", M, "--block", "scope"))
+        self.assertIn("- Feature name not supplied · included", self.call("render", M, "--block", "scope"))
         self.save(V, original)
         (self.folder / "product_vision.json").unlink()
-        self.assertEqual(rendered.replace(named, legacy), self.call("render", M, "--block", "scope"))
+        fallback = self.call("render", M, "--block", "scope")
+        self.assertIn("- Feature name not supplied · included", fallback)
+        self.assertIn("PV-FTR-001", fallback.split("<details>")[1])
 
     def test_previous_scope_format_validates_without_rewriting(self):
         path = self.folder / "mvp_scope.publication.md"
-        self.call("render", M, "--publication", path, "--output", path)
-        text = path.read_text(encoding="utf-8").replace("Confirm a key receipt (PV-FTR-001)", "PV-FTR-001")
-        for newline in ("\n", "\r\n"):
-            with self.subTest(newline=repr(newline)):
-                original = text.replace("\n", newline).encode()
-                path.write_bytes(original)
-                self.assertIn("0 errors", self.call("validate"))
-                self.assertEqual(original, path.read_bytes())
+        for layout in pd.PRIOR_LAYOUTS:
+            self.render_publications(layout)
+            text = path.read_text(encoding="utf-8")
+            feature = "PV-FTR-001" if layout == "id_only_scope" else "Confirm a key receipt (PV-FTR-001)"
+            self.assertIn(f"- MS-SCP-001 · {feature} · included (confirmed by Owner) [1]", text)
+            for newline in ("\n", "\r\n"):
+                with self.subTest(layout=layout, newline=repr(newline)):
+                    original = text.replace("\n", newline).encode()
+                    path.write_bytes(original)
+                    self.assertIn("0 errors", self.call("validate"))
+                    self.assertEqual(original, path.read_bytes())
 
     def test_scope_formats_reject_changed_disposition_reference_and_citation(self):
         path = self.folder / "mvp_scope.publication.md"
-        self.call("render", M, "--publication", path, "--output", path)
-        original = path.read_text(encoding="utf-8")
-        for old_format in (False, True):
-            text = original.replace("Confirm a key receipt (PV-FTR-001)", "PV-FTR-001") if old_format else original
+        for layout in ("people", *pd.PRIOR_LAYOUTS):
+            self.render_publications(layout)
+            text = path.read_text(encoding="utf-8")
             start = text.index("<!-- pd:scope -->")
             end = text.index("<!-- /pd -->", start)
             scope = text[start:end]
-            for old, new in ((" · included ", " · deferred "), ("PV-FTR-001", "PV-FTR-999"), ("[1]", "[99]")):
-                with self.subTest(old_format=old_format, changed=old):
+            source = "Fictional library lead" if layout == "people" else "[1]"
+            for old, new in ((" · included ", " · deferred "), ("PV-FTR-001", "PV-FTR-999"), (source, "Changed source")):
+                with self.subTest(layout=layout, changed=old):
+                    self.assertIn(old, scope)
                     path.write_text(text[:start] + scope.replace(old, new, 1) + text[end:], encoding="utf-8")
                     self.assertIn("stale scope block", self.call("validate", code=1))
 
@@ -182,7 +197,7 @@ class ProductDefinitionTests(unittest.TestCase):
         doc["scope_review_and_owner_approval"].pop("approval_conditions")
         self.save(M, doc)
         rendered = self.call("render", M, "--block", "decisions")
-        self.assertIn("- Scope decision · approved (confirmed by Owner) [1]", rendered)
+        self.assertIn("- Scope decision · approved (confirmed by Owner)", rendered)
         self.assertNotIn("Approval conditions", rendered)
         path = self.folder / "mvp_scope.publication.md"
         self.render_publications()
@@ -190,7 +205,7 @@ class ProductDefinitionTests(unittest.TestCase):
         self.assertIn("0 errors", self.call("validate"))
 
     def test_conditional_approval_preserves_conditions_and_citations(self):
-        expected = "- Approval conditions · Keep the paper register available throughout the pilot. (confirmed by Owner) [1]"
+        expected = "- Approval conditions · Keep the paper register available throughout the pilot. (confirmed by Owner)"
         self.assertIn(expected, self.call("render", M, "--block", "decisions"))
         path = self.folder / "mvp_scope.publication.md"
         original = path.read_bytes()
@@ -203,42 +218,36 @@ class ProductDefinitionTests(unittest.TestCase):
         doc["scope_review_and_owner_approval"].pop("approval_conditions")
         self.save(M, doc)
         path = self.folder / "mvp_scope.publication.md"
-        self.render_publications()
-        text = path.read_text(encoding="utf-8").replace(
-            "- Scope decision · approved (confirmed by Owner) [1]",
-            "- Scope decision · approved (confirmed by Owner) [1]\n- Approval conditions · Open (unresolved)")
-        for newline in ("\n", "\r\n"):
-            with self.subTest(newline=repr(newline)):
-                original = text.replace("\n", newline).encode()
-                path.write_bytes(original)
-                self.assertIn("0 errors", self.call("validate"))
-                self.assertEqual(original, path.read_bytes())
+        for layout in pd.PRIOR_LAYOUTS:
+            self.render_publications(layout)
+            text = path.read_text(encoding="utf-8")
+            self.assertEqual(layout != "conditional_conditions", "- Approval conditions · Open (unresolved)" in text)
+            for newline in ("\n", "\r\n"):
+                with self.subTest(layout=layout, newline=repr(newline)):
+                    original = text.replace("\n", newline).encode()
+                    path.write_bytes(original)
+                    self.assertIn("0 errors", self.call("validate"))
+                    self.assertEqual(original, path.read_bytes())
 
     def test_decision_formats_reject_changed_decisions_conditions_risks_and_citations(self):
-        path = self.folder / "mvp_scope.publication.md"
         for conditional in (False, True):
             self.change(M, "scope_review_and_owner_approval.scope_decision.value",
                         "approved_with_conditions" if conditional else "approved")
-            self.call("render", M, "--publication", path, "--output", path)
-            text = path.read_text(encoding="utf-8")
-            formats = [text]
-            if not conditional:
-                conditions = "- Approval conditions · Keep the paper register available throughout the pilot. (confirmed by Owner) [1]"
-                formats.append(text.replace("- Scope decision · approved (confirmed by Owner) [1]",
-                                            "- Scope decision · approved (confirmed by Owner) [1]\n" + conditions))
-            for format_index, source in enumerate(formats):
-                start, end = source.index("<!-- pd:decisions -->"), source.index("<!-- /pd -->")
-                for old, new in ((" · approved", " · rejected"), ("[1]", "[99]"),
-                                 ("paper register", "electronic register")):
-                    if old not in source[start:end]:
-                        continue
-                    with self.subTest(conditional=conditional, format=format_index, changed=old):
-                        path.write_text(source[:start] + source[start:end].replace(old, new, 1) + source[end:], encoding="utf-8")
-                        self.assertIn("stale decisions block", self.call("validate", code=1))
-        risk_path = self.folder / "opportunity.publication.md"
-        original = risk_path.read_text(encoding="utf-8")
-        risk_path.write_text(original.replace("Accepted (confirmed by Owner)", "Declined (confirmed by Owner)"), encoding="utf-8")
-        self.assertIn("opportunity: stale decisions block", self.call("validate", code=1))
+            for layout in ("people", *pd.PRIOR_LAYOUTS):
+                self.render_publications(layout)
+                for name, changes in ((M, [(" · approved", " · rejected"), ("Fictional library lead", "Changed source")]),
+                                      (O, [("Accepted (confirmed by Owner)", "Declined (confirmed by Owner)"),
+                                           ("Keep the paper register", "Remove the paper register")])):
+                    path = self.folder / f"{name}.publication.md"
+                    text = path.read_text(encoding="utf-8")
+                    start, end = text.index("<!-- pd:decisions -->"), text.index("<!-- /pd -->")
+                    if name == M and (conditional or layout in ("named_scope", "id_only_scope")):
+                        changes.append(("throughout the pilot", "only on Mondays"))
+                    for old, new in changes:
+                        with self.subTest(conditional=conditional, layout=layout, document=name, changed=old):
+                            self.assertIn(old, text[start:end])
+                            path.write_text(text[:start] + text[start:end].replace(old, new, 1) + text[end:], encoding="utf-8")
+                            self.assertIn(f"{name}: stale decisions block", self.call("validate", code=1))
 
     def test_completed_documents_warn_for_reserved_proposals_only(self):
         fields = {O: "owner_objectives.primary_objective", V: "product_identity_and_positioning.product_name",
@@ -271,6 +280,70 @@ class ProductDefinitionTests(unittest.TestCase):
         self.change(M, "mvp_objectives.primary_objective", OPEN)
         self.change(M, "mvp_identity_and_context.release_intent", OPEN)
         self.assertNotIn("completed with Owner proposals", self.checked())
+
+    def test_human_decisions_label_open_risks_and_preserve_proposed_standing(self):
+        self.change(O, RISK + ".owner_accepted", OPEN)
+        self.change(O, RISK + ".owner_acceptance_scope", OPEN)
+        visible, trace = self.call("render", O, "--block", "decisions").split("<details>", 1)
+        self.assertIn("- An outage could hide the holder.", visible)
+        self.assertIn("  - Owner decision · Not yet decided · Scope · Not yet decided", visible)
+        self.assertNotIn("OPA-RSK", visible)
+        self.assertNotRegex(visible, r"\[\d+(?:, \d+)*\]|\(unresolved\)|\bOpen\b")
+        self.assertIn("OPA-RSK-001.owner_accepted", trace)
+        self.change(M, "scope_review_and_owner_approval.scope_decision.status", "proposed")
+        self.assertIn("(proposed for Owner)", self.call("render", M, "--block", "decisions"))
+
+    def test_collapsed_sources_link_locators_and_withhold_cpo_notes(self):
+        self.change(O, RISK + ".owner_accepted.source", [
+            {"type": "owner_conversation", "reference": "evidence/interview.jsonl#O016", "title": "Owner risk decision"}])
+        self.change(O, RISK + ".risk_description.source", [
+            {"type": "external_research", "reference": "https://example.invalid/reference(a)", "title": "Outage research"}])
+        self.change(O, RISK + ".potential_response.source", [
+            {"type": "runtime_derivation", "description": "Private drafting direction", "reference": "Internal analysis locator"}])
+        self.render_publications()
+        rendered = self.call("render", O, "--block", "decisions")
+        visible, trace = rendered.split("<details>", 1)
+        self.assertNotIn("Owner risk decision", visible)
+        self.assertIn("[Owner risk decision](evidence/interview.jsonl#O016)", trace)
+        self.assertIn("[Outage research](https://example.invalid/reference%28a%29)", trace)
+        self.assertIn("CPO analysis", trace)
+        self.assertNotIn("Private drafting direction", rendered)
+        self.assertNotIn("Internal analysis locator", rendered)
+        self.change(O, RISK + ".potential_response.source.0.description", "Changed private drafting direction")
+        changed = self.call("render", O, "--block", "decisions")
+        self.assertEqual(visible, changed.split("<details>", 1)[0])
+        self.assertIn("opportunity: stale decisions block", self.call("validate", code=1))
+
+    def test_revision_is_one_visible_line_with_exact_metadata_in_comments(self):
+        pkg = pd.Package(self.folder)
+        rendered = self.call("render", V, "--block", "revision")
+        visible = re.sub(r"<!--.*?-->", "", rendered, flags=re.S).strip()
+        self.assertEqual("Based on: Opportunity (updated 2026-01-12) · Product Vision (updated 2026-01-12)", visible)
+        for name in (O, V):
+            self.assertIn(pkg.docs[name]["metadata"]["document_id"], rendered)
+            self.assertIn(pkg.docs[name]["metadata"]["updated_at"], rendered)
+            self.assertIn("sha256:" + pkg.hashes[name], rendered)
+            self.assertNotIn(pkg.hashes[name], visible)
+        path = self.folder / "product_vision.publication.md"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(pkg.hashes[V], text)
+        path.write_text(text.replace(pkg.hashes[V], "0" * 64), encoding="utf-8")
+        self.assertIn("product_vision: stale revision block", self.call("validate", code=1))
+
+    def test_owner_conversation_can_leave_a_risk_open(self):
+        source = {"type": "owner_conversation", "reference": "evidence/interview.jsonl#O016"}
+        self.change(O, RISK + ".owner_accepted", {**OPEN, "source": [source]})
+        self.change(O, RISK + ".owner_acceptance_scope", OPEN)
+        key = "OPA-RSK-001.owner_accepted"
+        result = json.loads(self.call("show", "--decisions"))
+        self.assertEqual("Left open by Owner", result["open"][key])
+        self.assertNotIn(key, result["due"])
+        expanded = json.loads(self.call("show", "--decisions", "--expand"))
+        self.assertEqual([source], expanded["open"][key]["field"]["source"])
+        for unconfirmed_source in ({"type": "runtime_analysis", "reference": "CPO inference"},
+                                   {"type": "owner_conversation", "title": "Conversation without a locator"}):
+            self.change(O, RISK + ".owner_accepted.source", [unconfirmed_source])
+            self.assertIn(key, json.loads(self.call("show", "--decisions"))["due"])
 
     def test_empty_publication_and_unedited_blueprint_need_authored_prose(self):
         path = self.folder / "opportunity.publication.md"

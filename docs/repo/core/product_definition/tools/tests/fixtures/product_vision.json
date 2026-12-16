@@ -42,6 +42,16 @@
       "value": null,
       "source": [],
       "status": "unresolved"
+    },
+    "working_name": {
+      "value": "Key Desk",
+      "source": [
+        {
+          "type": "owner_supplied_document",
+          "reference": "Fictional library lead, January 12 decision: one staffed pilot desk, paper fallback, three correct handoffs"
+        }
+      ],
+      "status": "owner_stated"
     }
   },
   "product_vision": {
@@ -62,12 +72,24 @@
     },
     "long_term_aspirations": {
       "value": [
-        "Learn whether unstaffed branches can participate."
+        "First, test acknowledged handoffs at one staffed desk with paper available.",
+        "Next, an observed unstaffed exchange may establish what a safe extension would need; no unstaffed release is approved.",
+        "Later, other library branches may share the approach if each proposed rollout earns a separate scope and risk decision."
       ],
       "source": [
         {
           "type": "owner_supplied_document",
-          "reference": "Fictional library lead, January 12 decision: one staffed pilot desk, paper fallback, three correct handoffs"
+          "reference": "Fictional library lead, January 12 growth discussion: confirm the learning sequence, with no expansion approved."
+        }
+      ],
+      "status": "owner_confirmed_decision"
+    },
+    "product_ambition": {
+      "value": "Make shared-key handoffs understandable across library shifts and, where evidence supports it, across branches.",
+      "source": [
+        {
+          "type": "owner_supplied_document",
+          "reference": "Fictional library lead, January 12 growth discussion: confirm the learning sequence, with no expansion approved."
         }
       ],
       "status": "owner_confirmed_decision"

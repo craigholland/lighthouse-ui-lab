@@ -9,6 +9,7 @@ from collections import Counter
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import quote
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
@@ -458,8 +459,12 @@ def review(pkg, previous=None, expand=False):
         stage = pkg.docs[name]["metadata"]["lifecycle_status"]
         if previous and item != old.get(path):
             result["changed"][path] = item
+        left_open = ("risk" in item and field["status"] == "unresolved" and
+                     any(s["type"] == "owner_conversation" and (s.get("reference") or "").strip() for s in field["source"]))
         if field["status"] == CONFIRMED:
             group = "confirmed"
+        elif left_open:
+            group = "open"
         elif (path.startswith("validation_criteria.evaluation_and_next_steps.") and
               not pkg.field(name, "evaluation_and_next_steps", "cpo_recommendation").get("value")
               and not any(val(r, "outcome") is not None for r in pkg.records(name, "VC-CRT"))):
@@ -470,7 +475,8 @@ def review(pkg, previous=None, expand=False):
         else:
             group = "open"
         if group == "open" and not expand:
-            result[group][path] = ("Awaiting evaluation" if path.startswith("validation_criteria.evaluation_and_next_steps.")
+            result[group][path] = ("Left open by Owner" if left_open else
+                                   "Awaiting evaluation" if path.startswith("validation_criteria.evaluation_and_next_steps.")
                                    else "Not yet decided.")
         else:
             result[group][path] = item
@@ -525,7 +531,10 @@ def operational(pkg, name):
     return "\n".join(lines) + "\n"
 
 
-def block(pkg, name, kind, additional=(), *, legacy_scope=False, legacy_conditions=False):
+PRIOR_LAYOUTS = ("conditional_conditions", "named_scope", "id_only_scope")
+
+
+def previous_block(pkg, name, kind, additional, layout):
     if kind == "revision":
         links = pkg.docs[name]["metadata"].get("related_documents", [])
         needed = {name, *additional, *(n for n, typ in TYPES.items() if any(l["document_type"] == typ for l in links))}
@@ -559,7 +568,7 @@ def block(pkg, name, kind, additional=(), *, legacy_scope=False, legacy_conditio
 
     if kind == "scope" and name == "mvp_scope":
         rows = pkg.records(name, "MS-SCP")
-        feature_names = {} if legacy_scope else {r["id"]: val(r, "name") for r in pkg.records("product_vision", "PV-FTR")}
+        feature_names = {} if layout == "id_only_scope" else {r["id"]: val(r, "name") for r in pkg.records("product_vision", "PV-FTR")}
         lines = []
         for row in rows:
             reference = val(row, "source_feature_ref")
@@ -575,7 +584,7 @@ def block(pkg, name, kind, additional=(), *, legacy_scope=False, legacy_conditio
                  "validation_criteria": ("evaluation_and_next_steps", "owner_decision", "Next decision")}
         section, field, label = focus[name]
         lines = [f"- {label} · {describe(pkg.field(name, section, field))}"]
-        if name == "mvp_scope" and (legacy_conditions or pkg.field(name, section, field).get("value") == "approved_with_conditions"):
+        if name == "mvp_scope" and (layout != "conditional_conditions" or pkg.field(name, section, field).get("value") == "approved_with_conditions"):
             lines.append("- Approval conditions · " + describe(pkg.field(name, section, "approval_conditions")))
         for row in pkg.records(name, "OPA-RSK"):
             exposure = describe(row["risk_description"])
@@ -593,6 +602,100 @@ def block(pkg, name, kind, additional=(), *, legacy_scope=False, legacy_conditio
             parts = [source.get(k) for k in ("title", "reference", "description", "accessed_at") if source.get(k)]
             lines.append(f"[{i}] " + " · ".join(dict.fromkeys(parts)))
     return "\n".join(lines)
+
+
+def source_text(source):
+    if source["type"] in ("runtime_analysis", "runtime_derivation"):
+        return "CPO analysis"
+    reference = source.get("reference") or ""
+    label = source.get("title") or reference or source.get("description") or source["type"].replace("_", " ")
+    label = label.replace("[", "\\[").replace("]", "\\]").replace("\n", " ")
+    if re.match(r"https?://|[^\s]+\.(?:jsonl|json|md|pdf)(?:#|$)", reference):
+        locator = quote(reference.replace("\\", "/"), safe="/:#?=&%+@,;~")
+        return f"[{label}]({locator})"
+    return label
+
+
+def block(pkg, name, kind, additional=(), *, layout="people"):
+    if layout in PRIOR_LAYOUTS:
+        return previous_block(pkg, name, kind, additional, layout)
+    if layout != "people":
+        raise ValueError(f"unknown publication layout {layout}")
+    if kind == "revision":
+        links = pkg.docs[name]["metadata"].get("related_documents", [])
+        needed = {name, *additional, *(n for n, typ in TYPES.items() if any(l["document_type"] == typ for l in links))}
+        if needed - pkg.docs.keys():
+            raise ValueError(f"{name}: missing cited revisions {sorted(needed - pkg.docs.keys())}")
+        labels = {"opportunity": "Opportunity", "product_vision": "Product Vision", "mvp_scope": "MVP Scope",
+                  "validation_criteria": "Validation Plan"}
+        ordered = [n for n in TYPES if n in needed]
+        visible = "Based on: " + " · ".join(f"{labels[n]} (updated {pkg.docs[n]['metadata']['updated_at'][:10]})" for n in ordered)
+        comments = [f"<!-- {n}.json · {pkg.docs[n]['metadata']['document_id']} · {pkg.docs[n]['metadata']['updated_at']} · sha256:{pkg.hashes[n]} -->"
+                    for n in ordered]
+        return "\n".join([visible, *comments])
+    if additional:
+        raise ValueError("extra sources belong on the revision marker")
+    trace = {}
+
+    def describe(path, field, words=None):
+        trace[path] = field
+        value, status = field.get("value"), field.get("status", "unresolved")
+        if value is None or (value == [] and status == "unresolved"):
+            return "Not yet decided"
+        if words:
+            label = words[value]
+        elif isinstance(value, list):
+            label = ", ".join(map(str, value)) or "None recorded"
+        else:
+            label = str(value).replace("_", " ")
+        standing = {CONFIRMED: "confirmed by Owner", "owner_stated": "stated by Owner",
+                    "assessed": "CPO assessment", "proposed": "proposed for Owner"}.get(status)
+        return label + (f" ({standing})" if standing else "")
+
+    if kind == "scope" and name == "mvp_scope":
+        lines = []
+        for row in pkg.records(name, "MS-SCP"):
+            reference = val(row, "source_feature_ref")
+            feature = pkg.index.get(reference)
+            feature_name = val(feature[2], "name") if feature and feature[0] == "product_vision" else None
+            trace[row['id'] + '.source_feature_ref'] = row['source_feature_ref']
+            if feature_name:
+                trace[reference + '.name'] = feature[2]['name']
+            lines.append(f"- {feature_name or 'Feature name not supplied'} · {describe(row['id'] + '.disposition', row['disposition'])}")
+        if not lines:
+            lines.append("No features shortlisted.")
+    elif kind == "decisions":
+        focus = {"opportunity": ("assessment_and_recommendation", "owner_decision", "Investment decision"),
+                 "product_vision": ("product_vision", "vision_statement", "Product direction"),
+                 "mvp_scope": ("scope_review_and_owner_approval", "scope_decision", "Scope decision"),
+                 "validation_criteria": ("evaluation_and_next_steps", "owner_decision", "Next decision")}
+        section, field, label = focus[name]
+        decision = pkg.field(name, section, field)
+        lines = [f"- {label} · {describe(name + '.' + section + '.' + field, decision)}"]
+        if name == "mvp_scope":
+            conditions = pkg.field(name, section, "approval_conditions")
+            path = name + '.' + section + '.approval_conditions'
+            trace[path] = conditions
+            if decision.get("value") == "approved_with_conditions":
+                lines.append("- Approval conditions · " + describe(path, conditions))
+        for row in pkg.records(name, "OPA-RSK"):
+            rid = row['id']
+            exposure = describe(rid + '.risk_description', row['risk_description'])
+            owner = describe(rid + '.owner_accepted', row['owner_accepted'], {True: "Accepted", False: "Declined"})
+            scope = (describe(rid + '.owner_acceptance_scope', row['owner_acceptance_scope']) if 'owner_acceptance_scope' in row
+                     else 'Unstructured in v0.2.0' if pkg.docs[name]['metadata']['schema_version'] == '0.2.0' else 'Not yet decided')
+            response = describe(rid + '.potential_response', row['potential_response'])
+            lines.extend([f"- {exposure}", f"  - Owner decision · {owner} · Scope · {scope}", f"  - Response · {response}"])
+    else:
+        raise ValueError(f"unsupported block {kind} for {name}")
+    lines.extend(['', '<details><summary>Records and sources</summary>', ''])
+    for path, field in trace.items():
+        sources = list(dict.fromkeys(source_text(s) for s in field.get('source', [])))
+        reference = f" → `{field.get('value')}`" if path.endswith('.source_feature_ref') else ''
+        lines.append(f"- `{path}`{reference}" + (" · " + "; ".join(sources) if sources else ""))
+    digest = hashlib.sha256(json.dumps(trace, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+    lines.extend(['', f'<!-- records-sha256:{digest} -->', '</details>'])
+    return '\n'.join(lines)
 
 
 TOKEN = re.compile(r"^<!-- (pd:(\w+)((?: [a-z_]+)*)|/pd) -->(?=\r?$)", re.M)
@@ -613,11 +716,8 @@ def publication(pkg, name, source, refresh=False):
             if open_block is None:
                 raise ValueError(f"{name}: unexpected /pd")
             expected = "\n" + block(pkg, name, open_block, additional) + "\n"
-            accepted = [expected]
-            if open_block == "scope":
-                accepted.append("\n" + block(pkg, name, open_block, additional, legacy_scope=True) + "\n")
-            elif open_block == "decisions" and name == "mvp_scope":
-                accepted.append("\n" + block(pkg, name, open_block, additional, legacy_conditions=True) + "\n")
+            accepted = [expected, *("\n" + block(pkg, name, open_block, additional, layout=layout) + "\n"
+                                    for layout in PRIOR_LAYOUTS)]
             if source[last:].startswith("\r\n"):
                 expected = expected.replace("\n", "\r\n")
                 accepted = [text.replace("\n", "\r\n") for text in accepted]
